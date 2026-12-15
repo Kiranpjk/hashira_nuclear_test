@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{LANG}}" class="{{VCLASS}}">
+<html lang="en" class="{{VCLASS}}">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -8,6 +8,8 @@
 <meta property="og:title" content="{{TITLE}}">
 <meta property="og:image" content="img/gate.webp">
 <meta name="theme-color" content="#6d1626">
+<meta name="color-scheme" content="only light">
+<script>try{var L=new URLSearchParams(location.search).get("lang")||localStorage.getItem("lang")||((navigator.language||"").startsWith("te")?"te":"en");document.documentElement.lang=L==="te"?"te":"en"}catch(e){}</script>
 <link rel="preload" as="image" href="img/gate.webp">
 <style>
 @font-face{font-family:'Cinzel';font-weight:400;font-display:swap;src:url(fonts/cinzel-latin-400-normal.woff2) format('woff2')}
@@ -23,6 +25,16 @@
 @font-face{font-family:'Noto Serif Telugu';font-weight:600;font-display:swap;src:url(fonts/noto-serif-telugu-telugu-600-normal.woff2) format('woff2')}
 @font-face{font-family:'Suravaram';font-weight:400;font-display:swap;src:url(fonts/suravaram-telugu-400-normal.woff2) format('woff2')}
 {{CSS}}
+:root{color-scheme:only light}
+html[lang=en] .l-te,html[lang=te] .l-en{display:none!important}
+.hrt{display:inline-block;width:.9em;height:.8em;vertical-align:-.05em;color:#2e5a3d}
+.glow .hrt{color:#fff}
+.langpick{position:absolute;left:0;right:0;top:calc(var(--k)*704);display:flex;justify-content:center;gap:calc(var(--k)*12);z-index:3}
+.langpick button{min-width:calc(var(--k)*118);padding:calc(var(--k)*9) calc(var(--k)*16);border-radius:99px;border:1px solid rgba(248,220,156,.65);color:#fbe6c4;background:rgba(255,255,255,.06);font-family:'Cinzel','Noto Serif Telugu',serif;font-size:calc(var(--k)*14);letter-spacing:.06em}
+.langpick button[data-l=te]{font-family:'Noto Serif Telugu',serif;letter-spacing:0}
+html[lang=en] .langpick [data-l=en],html[lang=te] .langpick [data-l=te]{background:rgba(248,220,156,.22);border-color:#f8dc9c;box-shadow:0 0 calc(var(--k)*12) rgba(248,210,150,.35)}
+#langBtn{position:fixed;z-index:70;bottom:18px;right:max(70px,calc(50% - var(--stage)/2 + 81px));height:46px;min-width:46px;padding:0 12px;border-radius:99px;background:#fdf6e7;border:1.5px solid #b79a55;color:#2e5a3d;box-shadow:0 4px 14px rgba(0,0,0,.2);font-family:'Noto Serif Telugu','Cinzel',serif;font-size:15px;opacity:0;pointer-events:none;transition:opacity .8s}
+#langBtn.show{opacity:1;pointer-events:auto}
 /* ---- live text on the text-free artwork ---- */
 .sec{position:relative;--k:calc(100cqw / 480)}
 .sec>img.bgi{display:block;width:100%}
@@ -91,7 +103,7 @@ html[lang=te] .cdw p,html[lang=te] .cdw .cdr div{font-family:'Noto Serif Telugu'
     <div class="rolls">
       <img class="px" src="img/scroll-top.webp" alt="" style="--x:30;--y:415;--w:450">
       <img class="px" src="img/scroll-bot.webp" alt="" style="--x:30;--y:511.67;--w:450">
-      <img class="px" id="sealBtn" role="button" tabindex="0" aria-label="{{T.seal1}} {{T.seal2}}" src="img/seal.webp" style="--x:193.3;--y:463.3;--w:100">
+      <img class="px" id="sealBtn" role="button" tabindex="0" aria-label="{{A.seal1}} {{A.seal2}}" src="img/seal.webp" style="--x:193.3;--y:463.3;--w:100">
     </div>
     <img class="half l" src="img/seal.webp" alt=""><img class="half r" src="img/seal.webp" alt="">
     <div class="sealtext"><p class="center s1">{{T.seal1}}</p><p class="center s2">{{T.seal2}}</p></div>
@@ -117,8 +129,8 @@ html[lang=te] .cdw p,html[lang=te] .cdw .cdr div{font-family:'Noto Serif Telugu'
     <img class="px hand" src="img/hand.webp" alt="" style="--x:218.5;--y:514.5;--w:40">
     <p class="center t t3">{{T.gate3}}</p>
     <p class="center t t4">{{T.gate4}}</p>
-    <button id="gateBtn" aria-label="{{T.gate3}}"></button>
-    <a class="lang" href="{{VFILE}}-{{OTHER}}.html">{{OTHER_LABEL}}</a>
+    <button id="gateBtn" aria-label="{{A.gate3}}"></button>
+    <div class="langpick"><button data-l="en">English</button><button data-l="te">తెలుగు</button></div>
   </div></div>
 </section>
 
@@ -149,7 +161,7 @@ html[lang=te] .cdw p,html[lang=te] .cdw .cdr div{font-family:'Noto Serif Telugu'
     <div class="layer" style="position:absolute;inset:0">
       <img class="bgi" src="img/date-closed.webp" alt="">
       {{DATE_C}}
-      <button class="ov" id="ringBox" aria-label="{{T.tapbox}}" style="--x:160;--y:315;--w:160;--h:145"></button>
+      <button class="ov" id="ringBox" aria-label="{{A.tapbox}}" style="--x:160;--y:315;--w:160;--h:145"></button>
     </div>
     <div class="patch" id="dateOpen" style="top:0">
       <img class="bgi" src="img/date-open.webp" alt="">
@@ -175,21 +187,32 @@ html[lang=te] .cdw p,html[lang=te] .cdw .cdr div{font-family:'Noto Serif Telugu'
   </section>
 </main>
 
+<button id="langBtn" aria-label="Change language / భాష మార్చండి"></button>
 <button id="music" aria-label="Play or pause music"><span class="bars"><i></i><i></i><i></i><i></i></span></button>
 <audio id="audio" loop preload="none"></audio>
 
 <script>
-const V2={{V2}}, T={{JS_T}}, EVENT=new Date('{{DATE_ISO}}');
+const V2={{V2}}, TT={{JS_T}}, EVENT=new Date('{{DATE_ISO}}');
+const lang=()=>document.documentElement.lang==='te'?'te':'en', T=new Proxy({},{get:(_,k)=>TT[lang()][k]});
+const bi=k=>`<span class="l-en">${TT.en[k]}</span><span class="l-te">${TT.te[k]}</span>`;
+function setLang(l){document.documentElement.lang=l;try{localStorage.setItem('lang',l)}catch(e){}document.title=TT[l].title;
+  const b=document.getElementById('langBtn');if(b)b.textContent=l==='te'?'EN':'తె';fitSoon()}
 const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s), wait=ms=>new Promise(r=>setTimeout(r,ms));
 const gate=$('#gate'),divine=$('#divine'),seal=$('#seal'),main=$('#main'),fx=$('#fx');
 const buzz=ms=>{if(V2)try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
 
 /* fit single-line text into its box (Telugu and long names run wider than the original English) */
-function fit(){$$('.tx').forEach(el=>{const s=el.firstElementChild;el.style.fontSize='';
+function fit(){$$('.tx').forEach(el=>{const s=[...el.children].find(c=>c.offsetWidth>0);if(!s)return;el.style.fontSize='';
   const fs=parseFloat(getComputedStyle(el).fontSize);
   if(!el.classList.contains('ml')){const r=el.clientWidth*.96/s.offsetWidth;if(r<1)el.style.fontSize=fs*r+'px'}
   else{let f=fs;while(s.offsetHeight>el.clientHeight*1.15&&f>fs*.6){f*=.95;el.style.fontSize=f+'px'}}})}
-document.fonts.ready.then(fit);addEventListener('resize',fit);
+/* fonts load lazily on a real server: wait for every face we use, then size again */
+const FACES=['Cinzel','Cormorant Garamond','Great Vibes','Noto Serif Telugu','Suravaram'];
+function fitSoon(){Promise.all(FACES.flatMap(f=>['400','600','italic 400'].map(w=>document.fonts.load(`${w} 40px "${f}"`,'Aaఅ').catch(()=>{})))).then(()=>requestAnimationFrame(fit));fit()}
+document.fonts.addEventListener&&document.fonts.addEventListener('loadingdone',()=>fit());
+addEventListener('resize',fit);setLang(lang());
+$$('.langpick button').forEach(b=>b.onclick=e=>{e.stopPropagation();setLang(b.dataset.l);$('#gateBtn').click()});
+$('#langBtn').onclick=()=>setLang(lang()==='te'?'en':'te');
 
 /* preload: the gate waits for its own art; the rest is decoded in the background */
 const load=src=>{const i=new Image();i.src=src;return i.decode().catch(()=>{})};
@@ -224,7 +247,7 @@ function toSeal(){
   if(seal.dataset.go)return;seal.dataset.go=1;clearTimeout(divT);
   divine.classList.add('out');setTimeout(()=>divine.remove(),1100);
   seal.classList.add('drop');
-  setTimeout(()=>{seal.classList.add('ready');$('#music').classList.add('show')},2300);
+  setTimeout(()=>{seal.classList.add('ready');$('#music').classList.add('show');$('#langBtn').classList.add('show')},2300);
   sealT=setTimeout(openSeal,20000);
 }
 $('#sealBtn').onclick=openSeal;
@@ -250,7 +273,7 @@ async function unroll(){
   const w=pos(c-45*k,c+45*k,1);
   Tr.animate([{transform:b[0],opacity:1},{transform:w[0],opacity:1}],{...opt,duration:600});
   await B.animate([{transform:b[1],opacity:1},{transform:w[1],opacity:1}],{...opt,duration:600}).finished;
-  document.body.classList.remove('locked');scrollTo(0,0);main.classList.add('show');fit();
+  document.body.classList.remove('locked');scrollTo(0,0);main.classList.add('show');fitSoon();
   const top0=c-45*k,bot0=c+45*k,D=1700,E='cubic-bezier(.55,.05,.25,1)',u=pos(1+rh/2,vh+rh*1.2,1);
   Tr.animate([{transform:w[0]},{transform:u[0]}],{duration:D,easing:E,fill:'forwards'});
   B.animate([{transform:w[1]},{transform:u[1],opacity:0}],{duration:D,easing:E,fill:'forwards'});
@@ -302,11 +325,11 @@ async function openBox(){
 }
 $('#ringBox').onclick=openBox;
 if(V2){ /* live countdown to the ceremony */
-  const tick=()=>{let ms=EVENT-Date.now();if(ms<=0){$('.cdw').innerHTML='<p>'+T.cd_done+'</p>';return clearInterval(cdI)}
+  const tick=()=>{let ms=EVENT-Date.now();if(ms<=0){$('.cdw').innerHTML='<p>'+bi('cd_done')+'</p>';return clearInterval(cdI)}
     $('#cdD').textContent=Math.floor(ms/864e5);$('#cdH').textContent=Math.floor(ms%864e5/36e5);$('#cdM').textContent=Math.floor(ms%36e5/6e4);$('#cdS').textContent=Math.floor(ms%6e4/1e3)};
   const cdI=setInterval(tick,1000);tick();
 }
-$('#blessBtn').onclick=e=>{buzz([15,30,15]);shower(110,true);e.currentTarget.textContent=T.bless_again;e.currentTarget.classList.add('done');$('#blessDone').classList.add('on');fit();
+$('#blessBtn').onclick=e=>{buzz([15,30,15]);shower(110,true);e.currentTarget.innerHTML=bi('bless_again');e.currentTarget.classList.add('done');$('#blessDone').classList.add('on');fit();
   if(AC&&started){bell(AC.currentTime,hz(24)*2,.12,4);bell(AC.currentTime+.35,hz(31)*2,.08,4)}};
 $('#shareBtn').onclick=async()=>{
   const data={title:document.title,text:T.share_text,url:location.href};

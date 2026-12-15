@@ -103,51 +103,61 @@ C = [('venue', 100, 2676 - C0, 380, 2694 - C0, 'cz gd', 13.5, 'letter-spacing:.1
 BLESSED = [('thanks', 60, 503, 420, 578, 'cg dk ml', 21, 'line-height:1.55'), ('@sig', 60, 588, 420, 612, 'cz gd', 13.5, 'letter-spacing:.1em')]
 
 
-def build(lang, v2):
-    T = TEXT[lang]
-    g = lambda k: CONFIG[k][lang]
-    np_, ng = g('nick_partner'), g('nick_groom')
-    names = ' & '.join(n for n in (g('name_partner'), g('name_groom')) if n)
-    fill = lambda s: s.replace('{np}', np_).replace('{ng}', ng).replace('{names}', html.escape(names)).replace('{names_caps}', html.escape(names.upper() if lang == 'en' else names))
-    special = {'@name1': html.escape(g('name_partner')), '@name2': html.escape(g('name_groom')), '@names': html.escape(names),
-               '@sig': fill(T['sig']),
-               '@mono': '<span>' + '</span><span class="amp">&amp;</span><span>'.join(html.escape(n[0]) for n in (CONFIG['name_partner']['en'], CONFIG['name_groom']['en']) if n) + '</span>'}
+HEART = '<svg class="hrt" viewBox="0 0 32 28" aria-hidden="true"><path d="M16 26S2 17 2 9a7 7 0 0 1 14-2 7 7 0 0 1 14 2c0 8-14 17-14 17z" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>'
+
+
+def build(v2):
+    def ctx(lang):
+        T = TEXT[lang]; g = lambda k: CONFIG[k][lang]
+        np_, ng = g('nick_partner'), g('nick_groom')
+        names = ' & '.join(n for n in (g('name_partner'), g('name_groom')) if n)
+        def fill(s):
+            s = s.replace('{np}', np_).replace('{ng}', ng).replace('{names}', html.escape(names)).replace('{names_caps}', html.escape(names.upper() if lang == 'en' else names))
+            return s.replace('♡', HEART)
+        special = {'@name1': html.escape(g('name_partner')), '@name2': html.escape(g('name_groom')), '@names': html.escape(names), '@sig': fill(T['sig']),
+                   '@mono': '<span>' + '</span><span class="amp">&amp;</span><span>'.join(html.escape(n[0]) for n in (CONFIG['name_partner']['en'], CONFIG['name_groom']['en']) if n) + '</span>'}
+        get = lambda k: special[k] if k.startswith('@') else fill(T[k])
+        return T, fill, get, names
+    C_ = {l: ctx(l) for l in ('en', 'te')}
+    bi = lambda f: ''.join(f'<span class="l-{l}">{f(l)}</span>' for l in ('en', 'te'))
 
     def boxes(spec, extra_cls=''):
         out = []
         for key, x0, y0, x1, y1, cls, fs, css in spec:
-            txt = special[key] if key.startswith('@') else fill(T[key])
-            k = key.strip('@')
-            out.append(f'<div class="tx {cls} {extra_cls}" data-k="{k}" style="--x0:{x0};--y0:{y0};--x1:{x1};--y1:{y1};--fs:{fs};{css}"><span>{txt}</span></div>')
+            inner = bi(lambda l: C_[l][2](key))
+            out.append(f'<div class="tx {cls} {extra_cls}" data-k="{key.strip("@")}" style="--x0:{x0};--y0:{y0};--x1:{x1};--y1:{y1};--fs:{fs};{css}">{inner}</div>')
         return '\n      '.join(out)
 
-    cal = ('https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + html.escape(names).replace(' ', '%20') + '%20%E2%80%93%20Engagement%20Ceremony'
+    names_en = C_['en'][3]
+    cal = ('https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + html.escape(names_en).replace(' ', '%20') + '%20%E2%80%93%20Engagement%20Ceremony'
            f"&dates={CONFIG['cal_dates']}&details=Two%20hearts%2C%20two%20families%2C%20one%20beautiful%20promise&location=" + CONFIG['place_q'].replace(' ', '%20').replace(',', '%2C'))
     tpl = open(os.path.join(HERE, 'template.html'), encoding='utf-8').read()
+    jt = {l: {k: (C_[l][1](v) if isinstance(v, str) else v) for k, v in TEXT[l].items()} for l in ('en', 'te')}
     rep = {
-        '{{LANG}}': lang, '{{V2}}': 'true' if v2 else 'false', '{{VCLASS}}': 'v2' if v2 else 'v1',
-        '{{TITLE}}': html.escape(fill(T['title'])), '{{SR}}': fill(T['sr']), '{{CSS}}': open(os.path.join(HERE, 'css_base.css'), encoding='utf-8').read(),
+        '{{V2}}': 'true' if v2 else 'false', '{{VCLASS}}': 'v2' if v2 else 'v1',
+        '{{TITLE}}': html.escape(C_['en'][1](TEXT['en']['title'])), '{{SR}}': C_['en'][1](TEXT['en']['sr']),
+        '{{CSS}}': open(os.path.join(HERE, 'css_base.css'), encoding='utf-8').read(),
         '{{MUSIC}}': open(os.path.join(HERE, 'music.js'), encoding='utf-8').read(),
         '{{PETALS}}': open(os.path.join(HERE, 'petals_v2.js' if v2 else 'petals_v1.js'), encoding='utf-8').read(),
         '{{HERO}}': boxes(HERO, 'hw'), '{{KIDS}}': boxes(KIDS), '{{DATE_C}}': boxes(DATE_C), '{{DATE_O}}': boxes(DATE_O),
         '{{C}}': boxes(C), '{{BLESSED}}': boxes(BLESSED),
         '{{MAPS}}': html.escape(MAPS), '{{CAL}}': html.escape(cal), '{{DATE_ISO}}': CONFIG['date_iso'],
-        '{{JS_T}}': json.dumps({k: (fill(v) if isinstance(v, str) else v) for k, v in T.items()}, ensure_ascii=False),
-        '{{OTHER}}': ('te' if lang == 'en' else 'en'), '{{VFILE}}': ('v2' if v2 else 'v1'), '{{NG}}': ng, '{{NP}}': np_, '{{OTHER_LABEL}}': ('తెలుగు' if lang == 'en' else 'English'),
+        '{{JS_T}}': json.dumps(jt, ensure_ascii=False),
+        '{{NG}}': CONFIG['nick_groom']['en'], '{{NP}}': CONFIG['nick_partner']['en'],
     }
     for k in ['gate1', 'gate2', 'gate3', 'gate4', 'om_v', 'union', 'skip', 'seal1', 'seal2', 'kids_btn', 'directions', 'bless_btn', 'cal', 'share', 'cd_head', 'bub_l', 'bub_r', 'tapbox']:
-        rep['{{T.' + k + '}}'] = fill(T[k])
-    for i, w in enumerate(T['cd']):
-        rep['{{T.cd%d}}' % i] = w
-    for a, b in rep.items():
-        tpl = tpl.replace(a, b)
+        rep['{{T.' + k + '}}'] = bi(lambda l, k=k: C_[l][1](TEXT[l][k]))
+        rep['{{A.' + k + '}}'] = html.escape(TEXT['en'][k].replace('<br>', ' ').replace('{np}', CONFIG['nick_partner']['en']).replace('{ng}', CONFIG['nick_groom']['en']))
+    for i in range(4):
+        rep['{{T.cd%d}}' % i] = bi(lambda l: TEXT[l]['cd'][i])
+    for a, c in rep.items():
+        tpl = tpl.replace(a, c)
     assert '{{' not in tpl, tpl[tpl.index('{{'):tpl.index('{{') + 40]
-    fn = f"v{2 if v2 else 1}-{lang}.html"
+    fn = f"v{2 if v2 else 1}.html"
     open(os.path.join(OUT, fn), 'w', encoding='utf-8').write(tpl)
     return fn
 
 
 if __name__ == '__main__':
     for v2 in (False, True):
-        for lang in ('en', 'te'):
-            print('wrote', build(lang, v2))
+        print('wrote', build(v2))

@@ -1,8 +1,8 @@
 /* ================= PETALS (v2: one canvas, depth + sway + tumble) ================= */
 const cv=document.createElement('canvas'),c2=cv.getContext('2d');fx.appendChild(cv);
 let FW=0,FH=0,DPR=1;
-function fit(){DPR=Math.min(devicePixelRatio||1,2);FW=fx.clientWidth;FH=fx.clientHeight;cv.width=FW*DPR;cv.height=FH*DPR}
-addEventListener('resize',fit);fit();
+function fitCanvas(){DPR=Math.min(devicePixelRatio||1,2);FW=fx.clientWidth;FH=fx.clientHeight;cv.width=FW*DPR;cv.height=FH*DPR}
+addEventListener("resize",fitCanvas);fitCanvas();
 function sprite(kind,soft){
   const S=64,o=document.createElement('canvas');o.width=o.height=S;const g=o.getContext('2d');
   if(soft){g.filter='blur(2px)'}

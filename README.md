@@ -1,6 +1,6 @@
 # Engagement invite (v1 / v2 · English / Telugu)
 
-Open `index.html`, or go straight to `v1-en.html`, `v1-te.html`, `v2-en.html` or `v2-te.html`.
+Open `v1.html` or `v2.html`. Guests choose English or Telugu on the first screen and can switch any time with the language button.
 
 ## Change the details
 All names, the date, the venue and every English/Telugu line are in `build/build.py`
