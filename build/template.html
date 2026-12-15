@@ -8,7 +8,8 @@
 <meta property="og:title" content="{{TITLE}}">
 <meta property="og:image" content="img/gate.webp">
 <meta name="theme-color" content="#6d1626">
-<meta name="color-scheme" content="only light">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
 <script>try{var L=new URLSearchParams(location.search).get("lang")||localStorage.getItem("lang")||((navigator.language||"").startsWith("te")?"te":"en");document.documentElement.lang=L==="te"?"te":"en"}catch(e){}</script>
 <link rel="preload" as="image" href="img/gate.webp">
 <style>
@@ -25,7 +26,9 @@
 @font-face{font-family:'Noto Serif Telugu';font-weight:600;font-display:swap;src:url(fonts/noto-serif-telugu-telugu-600-normal.woff2) format('woff2')}
 @font-face{font-family:'Suravaram';font-weight:400;font-display:swap;src:url(fonts/suravaram-telugu-400-normal.woff2) format('woff2')}
 {{CSS}}
-:root{color-scheme:only light}
+:root{color-scheme:light dark}
+/* Samsung Internet only skips its forced dark mode when a page has its own dark theme; this "dark theme" keeps the same colours */
+@media (prefers-color-scheme:dark){html,body{background:#e1ddd0;color:#2b2620}#gate .stage{background:#6d1626}#seal .stage{background:#faf3e5}#divine .stage{background:#060302}main{background:#f3ecdc}img{filter:none}}
 html[lang=en] .l-te,html[lang=te] .l-en{display:none!important}
 .hrt{display:inline-block;width:.9em;height:.8em;vertical-align:-.05em;color:#2e5a3d}
 .glow .hrt{color:#fff}
