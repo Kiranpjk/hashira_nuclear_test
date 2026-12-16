@@ -43,8 +43,8 @@ TEXT = {
   'withlove': 'WITH LOVE,', 'nicks': '({np} &amp; {ng})',
   'share_text': 'Two hearts, two families, one beautiful promise', 'copied': 'Invite link copied!',
   'bride_par': 'D/o Sri Chakali Krishnudu &amp; Smt. Chakali Krishnaveni', 'gotram': 'MANDALA GOTRAM',
-  'groom_par': 'S/o Sri Paibogula Maddilety &amp; Smt. Madhavi',
-  'sr': 'Om Shri Ganeshaya Namah. With the divine blessings of Lord Venkateswara, we cordially invite you to the Engagement Ceremony of Shailu (daughter of Sri Chakali Krishnudu and Smt. Chakali Krishnaveni, Mandala Gotram) with Mahesh Babu (son of Sri Paibogula Maddilety and Smt. Madhavi). Monday, 21 December 2026, 10:00 AM onwards. Venue: Kurnool, Andhra Pradesh.',
+  'groom_par': 'S/o Sri Paibogula Maddilety &amp; Smt. Paibogula Madhavi', 'gotram2': 'TELLAKULA GOTRAM',
+  'sr': 'Om Shri Ganeshaya Namah. With the divine blessings of Lord Venkateswara, we cordially invite you to the Engagement Ceremony of Shailu (daughter of Sri Chakali Krishnudu and Smt. Chakali Krishnaveni, Mandala Gotram) with Mahesh Babu (son of Sri Paibogula Maddilety and Smt. Paibogula Madhavi, Tellakula Gotram). Monday, 21 December 2026, 10:00 AM onwards. Venue: Kurnool, Andhra Pradesh.',
  },
  'te': {
   'title': '{names} · నిశ్చితార్థ మహోత్సవం',
@@ -71,7 +71,7 @@ TEXT = {
   'withlove': 'ప్రేమతో,', 'nicks': '({np} &amp; {ng})',
   'share_text': 'రెండు హృదయాలు, రెండు కుటుంబాలు, ఒక అందమైన వాగ్దానం', 'copied': 'ఆహ్వాన లింక్ కాపీ అయింది!',
   'bride_par': 'శ్రీ చాకలి కృష్ణుడు &amp; శ్రీమతి చాకలి కృష్ణవేణి గార్ల కుమార్తె', 'gotram': 'మండల గోత్రం',
-  'groom_par': 'శ్రీ పైబోగుల మద్దిలేటి &amp; శ్రీమతి మాధవి గార్ల కుమారుడు',
+  'groom_par': 'శ్రీ పైబోగుల మద్దిలేటి &amp; శ్రీమతి పైబోగుల మాధవి గార్ల కుమారుడు', 'gotram2': 'తెల్లకుల గోత్రం',
   'sr': 'ఓం శ్రీ గణేశాయ నమః. {names} నిశ్చితార్థ మహోత్సవానికి మిమ్మల్ని సాదరంగా ఆహ్వానిస్తున్నాము. సోమవారం, 21 డిసెంబర్ 2026, ఉదయం 10:00 గంటల నుండి. వేదిక: కర్నూలు, ఆంధ్రప్రదేశ్.',
  },
 }
@@ -82,7 +82,7 @@ HERO = [('om', 20, 226, 460, 257, 'cz g', 23, ''), ('bless', 30, 262, 450, 290, 
         ('cordially', 30, 336, 450, 356, 'cz w6 dk', 15.5, 'letter-spacing:.11em'), ('engagement', 30, 358, 450, 384, 'cz w5 g', 25.5, 'letter-spacing:.05em'),
         ('of', 30, 388, 450, 408, 'cz w6 dk', 13.5, 'letter-spacing:.12em'),
         ('@name1', 50, 410, 430, 492, 'gv g name', 80, ''), ('bride_par', 20, 492, 460, 512, 'cg i dk', 16, ''), ('gotram', 30, 512, 450, 528, 'cz w6 gd', 11.5, 'letter-spacing:.16em'),
-        ('@name2', 50, 600, 430, 680, 'gv g name', 80, ''), ('groom_par', 20, 680, 460, 700, 'cg i dk', 16, ''),
+        ('@name2', 50, 600, 430, 680, 'gv g name', 80, ''), ('groom_par', 20, 680, 460, 700, 'cg i dk', 16, ''), ('gotram2', 30, 700, 450, 716, 'cz w6 gd', 11.5, 'letter-spacing:.16em'),
         ('scroll', 30, 750, 450, 770, 'cz w6 dk', 14.5, 'letter-spacing:.16em')]
 KIDS = [('kids_head', 10, 938 - 850, 470, 1080 - 850, 'gv g ml', 55, 'line-height:1.08'),
         ('kids_little', 20, 1082 - 850, 460, 1116 - 850, 'cg i dk', 24, '')]
