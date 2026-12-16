@@ -10,7 +10,7 @@ CONFIG = {
     'name_partner': {'en': 'Shailu', 'te': 'శైలు'},
     'name_groom':   {'en': 'Mahesh Babu', 'te': 'మహేష్ బాబు'},
     'nick_partner': {'en': 'Pandu', 'te': 'పండు'},
-    'nick_groom':   {'en': 'Cheeku', 'te': 'చీకూ'},
+    'nick_groom':   {'en': 'Mahesh', 'te': 'మహేష్'},
     'date_iso': '2026-12-21T10:00:00+05:30',         # Monday 21 December 2026, 10:00 IST
     'cal_dates': '20261221T043000Z/20261221T083000Z',
     'place_q': 'Kurnool, Andhra Pradesh',
