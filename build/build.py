@@ -7,9 +7,9 @@ OUT = os.path.join(HERE, '..')
 
 # ---------------------------------------------------------------- content
 CONFIG = {
-    'name_partner': {'en': '', 'te': ''},           # left empty on purpose
+    'name_partner': {'en': 'Shailu', 'te': 'శైలు'},
     'name_groom':   {'en': 'Mahesh Babu', 'te': 'మహేష్ బాబు'},
-    'nick_partner': {'en': 'Chinnu', 'te': 'చిన్నూ'},
+    'nick_partner': {'en': 'Pandu', 'te': 'పండు'},
     'nick_groom':   {'en': 'Cheeku', 'te': 'చీకూ'},
     'date_iso': '2026-12-21T10:00:00+05:30',         # Monday 21 December 2026, 10:00 IST
     'cal_dates': '20261221T043000Z/20261221T083000Z',
@@ -42,7 +42,9 @@ TEXT = {
   'thanks': 'Thank you for your blessings.<br>It means a lot to us ♡', 'sig': '— {names_caps}',
   'withlove': 'WITH LOVE,', 'nicks': '({np} &amp; {ng})',
   'share_text': 'Two hearts, two families, one beautiful promise', 'copied': 'Invite link copied!',
-  'sr': 'Om Shri Ganeshaya Namah. With the divine blessings of Lord Venkateswara, we cordially invite you to the Engagement Ceremony of {names}. Monday, 21 December 2026, 10:00 AM onwards. Venue: Kurnool, Andhra Pradesh.',
+  'bride_par': 'D/o Sri Chakali Krishnudu &amp; Smt. Chakali Krishnaveni', 'gotram': 'MANDALA GOTRAM',
+  'groom_par': 'S/o Sri Paibogula Maddilety &amp; Smt. Madhavi',
+  'sr': 'Om Shri Ganeshaya Namah. With the divine blessings of Lord Venkateswara, we cordially invite you to the Engagement Ceremony of Shailu (daughter of Sri Chakali Krishnudu and Smt. Chakali Krishnaveni, Mandala Gotram) with Mahesh Babu (son of Sri Paibogula Maddilety and Smt. Madhavi). Monday, 21 December 2026, 10:00 AM onwards. Venue: Kurnool, Andhra Pradesh.',
  },
  'te': {
   'title': '{names} · నిశ్చితార్థ మహోత్సవం',
@@ -68,6 +70,8 @@ TEXT = {
   'thanks': 'మీ ఆశీస్సులకు ధన్యవాదాలు.<br>అవి మాకు ఎంతో విలువైనవి ♡', 'sig': '— {names}',
   'withlove': 'ప్రేమతో,', 'nicks': '({np} &amp; {ng})',
   'share_text': 'రెండు హృదయాలు, రెండు కుటుంబాలు, ఒక అందమైన వాగ్దానం', 'copied': 'ఆహ్వాన లింక్ కాపీ అయింది!',
+  'bride_par': 'శ్రీ చాకలి కృష్ణుడు &amp; శ్రీమతి చాకలి కృష్ణవేణి గార్ల కుమార్తె', 'gotram': 'మండల గోత్రం',
+  'groom_par': 'శ్రీ పైబోగుల మద్దిలేటి &amp; శ్రీమతి మాధవి గార్ల కుమారుడు',
   'sr': 'ఓం శ్రీ గణేశాయ నమః. {names} నిశ్చితార్థ మహోత్సవానికి మిమ్మల్ని సాదరంగా ఆహ్వానిస్తున్నాము. సోమవారం, 21 డిసెంబర్ 2026, ఉదయం 10:00 గంటల నుండి. వేదిక: కర్నూలు, ఆంధ్రప్రదేశ్.',
  },
 }
@@ -77,7 +81,8 @@ TEXT = {
 HERO = [('om', 20, 226, 460, 257, 'cz g', 23, ''), ('bless', 30, 262, 450, 290, 'cg i g', 19.5, ''),
         ('cordially', 30, 336, 450, 356, 'cz w6 dk', 15.5, 'letter-spacing:.11em'), ('engagement', 30, 358, 450, 384, 'cz w5 g', 25.5, 'letter-spacing:.05em'),
         ('of', 30, 388, 450, 408, 'cz w6 dk', 13.5, 'letter-spacing:.12em'),
-        ('@name1', 50, 412, 430, 527, 'gv g name', 86, ''), ('@name2', 50, 602, 430, 695, 'gv g name', 86, ''),
+        ('@name1', 50, 410, 430, 492, 'gv g name', 80, ''), ('bride_par', 20, 492, 460, 512, 'cg i dk', 16, ''), ('gotram', 30, 512, 450, 528, 'cz w6 gd', 11.5, 'letter-spacing:.16em'),
+        ('@name2', 50, 600, 430, 680, 'gv g name', 80, ''), ('groom_par', 20, 680, 460, 700, 'cg i dk', 16, ''),
         ('scroll', 30, 750, 450, 770, 'cz w6 dk', 14.5, 'letter-spacing:.16em')]
 KIDS = [('kids_head', 10, 938 - 850, 470, 1080 - 850, 'gv g ml', 55, 'line-height:1.08'),
         ('kids_little', 20, 1082 - 850, 460, 1116 - 850, 'cg i dk', 24, '')]
