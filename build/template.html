@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en" class="{{VCLASS}}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{TITLE}}">
+<meta property="og:title" content="{{TITLE}}">
+<meta property="og:image" content="img/gate.webp">
+<meta name="theme-color" content="#6d1626">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<script>try{var L=new URLSearchParams(location.search).get("lang")||localStorage.getItem("lang")||((navigator.language||"").startsWith("te")?"te":"en");document.documentElement.lang=L==="te"?"te":"en"}catch(e){}</script>
+<link rel="preload" as="image" href="img/gate.webp">
+<style>
+@font-face{font-family:'Cinzel';font-weight:400;font-display:swap;src:url(fonts/cinzel-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Cinzel';font-weight:500;font-display:swap;src:url(fonts/cinzel-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Cinzel';font-weight:600;font-display:swap;src:url(fonts/cinzel-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/cormorant-garamond-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-weight:400;font-style:italic;font-display:swap;src:url(fonts/cormorant-garamond-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-weight:500;font-style:normal;font-display:swap;src:url(fonts/cormorant-garamond-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-weight:500;font-style:italic;font-display:swap;src:url(fonts/cormorant-garamond-latin-500-italic.woff2) format('woff2')}
+@font-face{font-family:'Great Vibes';font-weight:400;font-display:swap;src:url(fonts/great-vibes-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Noto Serif Telugu';font-weight:400;font-display:swap;src:url(fonts/noto-serif-telugu-telugu-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Noto Serif Telugu';font-weight:500;font-display:swap;src:url(fonts/noto-serif-telugu-telugu-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Noto Serif Telugu';font-weight:600;font-display:swap;src:url(fonts/noto-serif-telugu-telugu-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Suravaram';font-weight:400;font-display:swap;src:url(fonts/suravaram-telugu-400-normal.woff2) format('woff2')}
+{{CSS}}
+:root{color-scheme:light dark}
+/* Samsung Internet only skips its forced dark mode when a page has its own dark theme; this "dark theme" keeps the same colours */
+@media (prefers-color-scheme:dark){html,body{background:#e1ddd0;color:#2b2620}#gate .stage{background:#6d1626}#seal .stage{background:#faf3e5}#divine .stage{background:#060302}main{background:#f3ecdc}img{filter:none}}
+html[lang=en] .l-te,html[lang=te] .l-en{display:none!important}
+.hrt{display:inline-block;width:.9em;height:.8em;vertical-align:-.05em;color:#2e5a3d}
+.glow .hrt{color:#fff}
+.langpick{position:absolute;left:0;right:0;top:calc(var(--k)*704);display:flex;justify-content:center;gap:calc(var(--k)*12);z-index:3}
+.langpick button{min-width:calc(var(--k)*118);padding:calc(var(--k)*9) calc(var(--k)*16);border-radius:99px;border:1px solid rgba(248,220,156,.65);color:#fbe6c4;background:rgba(255,255,255,.06);font-family:'Cinzel','Noto Serif Telugu',serif;font-size:calc(var(--k)*14);letter-spacing:.06em}
+.langpick button[data-l=te]{font-family:'Noto Serif Telugu',serif;letter-spacing:0}
+html[lang=en] .langpick [data-l=en],html[lang=te] .langpick [data-l=te]{background:rgba(248,220,156,.22);border-color:#f8dc9c;box-shadow:0 0 calc(var(--k)*12) rgba(248,210,150,.35)}
+#langBtn{position:fixed;z-index:70;bottom:18px;right:max(70px,calc(50% - var(--stage)/2 + 81px));height:46px;min-width:46px;padding:0 12px;border-radius:99px;background:#fdf6e7;border:1.5px solid #b79a55;color:#2e5a3d;box-shadow:0 4px 14px rgba(0,0,0,.2);font-family:'Noto Serif Telugu','Cinzel',serif;font-size:15px;opacity:0;pointer-events:none;transition:opacity .8s}
+#langBtn.show{opacity:1;pointer-events:auto}
+#tourBtn{position:fixed;z-index:70;bottom:18px;right:max(126px,calc(50% - var(--stage)/2 + 137px));width:46px;height:46px;border-radius:50%;background:#fdf6e7;border:1.5px solid #b79a55;color:#2e5a3d;box-shadow:0 4px 14px rgba(0,0,0,.2);display:none;place-items:center}
+#tourBtn.show{display:grid}
+#tourBtn::before{content:"";width:12px;height:14px;border-left:4px solid currentColor;border-right:4px solid currentColor;box-sizing:border-box}
+#tourBtn.paused::before{border:0;width:0;height:0;border-left:13px solid currentColor;border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:4px}
+/* ---- live text on the text-free artwork ---- */
+.sec{position:relative;--k:calc(100cqw / 480)}
+.sec>img.bgi{display:block;width:100%}
+.tx{position:absolute;left:calc(var(--k)*var(--x0));top:calc(var(--k)*var(--y0));width:calc(var(--k)*(var(--x1) - var(--x0)));height:calc(var(--k)*(var(--y1) - var(--y0)));display:flex;align-items:center;justify-content:center;text-align:center;font-size:calc(var(--k)*var(--fs)*var(--ls,1));line-height:1.15;white-space:nowrap;pointer-events:none}
+.tx.ml{white-space:normal}
+.tx>span{display:inline-block}
+.cz{font-family:'Cinzel',serif}.cg{font-family:'Cormorant Garamond',serif}.gv{font-family:'Great Vibes',cursive}
+.w5{font-weight:500}.w6{font-weight:600}.i{font-style:italic}
+.g{color:#2e5a3d}.dk{color:#2b2620}.gd{color:#8a5a12}.gd2{color:#a06a1e}.gr{color:#5f5a50}.gr2{color:#6a5a4a}.gr3{color:#6a6050}.gr4{color:#7a6a58}
+.glow{color:#fff;text-shadow:0 0 calc(var(--k)*10) rgba(120,90,40,.55),0 0 2px rgba(90,60,20,.4)}
+.mono{font-family:'Great Vibes',cursive!important}.mono .amp{color:#a3782a;font-size:.55em;margin:0 .04em}
+html[lang=te] .cz,html[lang=te] .cg{font-family:'Noto Serif Telugu',serif;font-style:normal;letter-spacing:0!important;text-indent:0!important;--ls:.95}
+html[lang=te] .gv:not(.mono){font-family:'Suravaram',serif;--ls:.8}
+html[lang=te] .tx.ml{line-height:1.45}
+html[lang=te] .bubble{font-family:'Noto Serif Telugu',serif;font-style:normal;font-size:calc(var(--k)*14);line-height:1.6}
+html[lang=te] .tx[data-k^=gotram]{--ls:1.3}
+html.v1 .v2only,html.v2 .v1only{display:none!important}
+.btn{min-width:calc(var(--k)*var(--mw,0));position:absolute;left:0;right:0;margin:0 auto;width:max-content;max-width:94%;display:flex;align-items:center;justify-content:center;gap:calc(var(--k)*10);top:calc(var(--k)*var(--y));height:calc(var(--k)*var(--h));padding:0 calc(var(--k)*var(--px,30));border-radius:99px;font-family:'Cinzel',serif;font-weight:600;white-space:nowrap;transition:transform .15s ease,background .3s}
+.btn:active{transform:scale(.96)}
+.btn svg{width:calc(var(--k)*16);height:calc(var(--k)*16);flex:none}
+.btn.or{background:linear-gradient(#e9962f,#dc8418);color:#2a1a08;box-shadow:0 calc(var(--k)*6) calc(var(--k)*16) rgba(200,120,20,.35);font-size:calc(var(--k)*16);letter-spacing:.06em}
+.btn.or.done{background:linear-gradient(#d07c16,#bf6c0c)}
+.btn.gh{border:1.5px solid rgba(70,107,79,.55);background:rgba(255,252,244,.55);color:#3d5a44;font-size:calc(var(--k)*13.5);letter-spacing:.06em;font-weight:500;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.btn.pill{background:#fdf5e4;color:#2e5a3d;font-size:calc(var(--k)*13.5);letter-spacing:.1em;box-shadow:0 calc(var(--k)*4) calc(var(--k)*14) rgba(150,100,20,.25)}
+html[lang=te] .btn{font-family:'Noto Serif Telugu',serif;letter-spacing:0;font-weight:500}
+html[lang=te] .btn.or{font-size:calc(var(--k)*14.5)}html[lang=te] .btn.gh,html[lang=te] .btn.pill{font-size:calc(var(--k)*12.5)}
+.kidimg{position:absolute;left:calc(var(--k)*var(--x));top:calc(var(--k)*var(--y));width:calc(var(--k)*var(--w));height:calc(var(--k)*var(--h));object-fit:contain;object-position:bottom;pointer-events:none;filter:drop-shadow(0 calc(var(--k)*4) calc(var(--k)*6) rgba(110,70,10,.25))}
+.hw{opacity:0}
+.hw.go{animation:lnIn 1s ease forwards}
+.hw.name.go{opacity:1;animation:none}
+.hw.name>span{clip-path:inset(-20% 100% -20% 0)}
+.hw.name.go>span{animation:write 1.6s cubic-bezier(.45,.1,.4,1) forwards}
+@keyframes write{to{clip-path:inset(-20% -5% -20% 0)}}
+#gate .t:not(.t4),#divine .om,#seal .s1{font-family:'Cinzel',serif}
+html[lang=te] #gate .t,html[lang=te] #divine .om,html[lang=te] #seal .s1,html[lang=te] #divine .union,html[lang=te] #seal .s2,html[lang=te] #gate .t4{font-family:'Noto Serif Telugu',serif;letter-spacing:0;font-style:normal}
+html[lang=te] #gate .t{font-size:calc(var(--k)*15.5)}html[lang=te] #gate .t4{font-size:calc(var(--k)*15)}html[lang=te] #seal .s1{font-size:calc(var(--k)*15)}
+html[lang=te] #divine .union{font-size:calc(var(--k)*27);line-height:1.5}
+#seal .s1{top:calc(var(--k)*641);font-size:calc(var(--k)*13);letter-spacing:.16em;color:#2e5a3d}
+#seal .s2{top:calc(var(--k)*660);font-family:'Cormorant Garamond',serif;font-style:italic;font-size:calc(var(--k)*31);color:#2e5a3d}
+html[lang=te] #seal .s2{font-size:calc(var(--k)*22);top:calc(var(--k)*666)}
+.sealtext{position:absolute;inset:0;pointer-events:none}
+.lang{position:absolute;top:calc(var(--k)*14);left:calc(var(--k)*15);z-index:5;padding:calc(var(--k)*6) calc(var(--k)*12);border:1px solid rgba(241,210,174,.55);border-radius:99px;font-family:'Noto Serif Telugu','Cinzel',serif;font-size:calc(var(--k)*12);color:#f1d2ae;background:rgba(60,8,18,.35)}
+/* v2 extras */
+body.loading #gate .board{opacity:0}
+#gate .board{transition:opacity .8s ease}
+html.v2 .fade{filter:blur(6px);transition:opacity 1.1s ease,filter 1.2s ease}
+html.v2 .fade.on{filter:none}
+#dateSec{transition:height 1.2s var(--ease),opacity 1.1s ease,filter 1.2s ease}
+.boxfx{position:absolute;left:calc(var(--k)*160);top:calc(var(--k)*318);width:calc(var(--k)*160);height:calc(var(--k)*135);background-size:calc(var(--k)*480) auto;background-position:calc(var(--k)*-160) calc(var(--k)*-318);pointer-events:none;z-index:2}
+.glowb{position:absolute;left:calc(var(--k)*240);top:calc(var(--k)*385);width:calc(var(--k)*60);height:calc(var(--k)*60);margin:calc(var(--k)*-30) 0 0 calc(var(--k)*-30);border-radius:50%;background:radial-gradient(circle,rgba(255,236,170,.95),rgba(255,200,90,.5) 35%,rgba(255,190,80,0) 70%);pointer-events:none;z-index:3;opacity:0}
+.quill{position:absolute;z-index:3;width:calc(var(--k)*10);height:calc(var(--k)*10);margin:calc(var(--k)*-5) 0 0 calc(var(--k)*-5);border-radius:50%;background:#fff6d0;box-shadow:0 0 calc(var(--k)*8) calc(var(--k)*3) rgba(255,210,110,.9),0 0 calc(var(--k)*22) calc(var(--k)*8) rgba(255,190,80,.45);pointer-events:none;opacity:0}
+#fx canvas{position:absolute;inset:0;width:100%;height:100%}
+.cdw{position:absolute;left:0;right:0;top:calc(var(--k)*566);text-align:center}
+.cdw p{font-family:'Cinzel',serif;font-size:calc(var(--k)*12.5);letter-spacing:.12em;color:#8a6a3a}
+.cdw .cdr{display:flex;justify-content:center;gap:calc(var(--k)*10);margin-top:calc(var(--k)*10)}
+.cdw .cdr div{width:calc(var(--k)*70);padding:calc(var(--k)*8) 0;border:1px solid rgba(201,150,46,.5);border-radius:calc(var(--k)*10);background:rgba(255,250,240,.75);font-family:'Cinzel',serif;font-size:calc(var(--k)*10.5);letter-spacing:.08em;color:#8a6a3a}
+.cdw b{display:block;font-size:calc(var(--k)*26);color:#2e5a3d;font-weight:600;letter-spacing:0;font-variant-numeric:tabular-nums}
+html[lang=te] .cdw p,html[lang=te] .cdw .cdr div{font-family:'Noto Serif Telugu',serif;letter-spacing:0}
+</style>
+</head>
+<body class="locked loading">
+
+<div id="fx" aria-hidden="true"></div>
+
+<section class="screen" id="seal">
+  <div class="stage"><div class="board">
+    <img class="bg" src="img/seal-bg.webp" alt="">
+    <div class="rolls">
+      <img class="px" src="img/scroll-top.webp" alt="" style="--x:30;--y:415;--w:450">
+      <img class="px" src="img/scroll-bot.webp" alt="" style="--x:30;--y:511.67;--w:450">
+      <img class="px" id="sealBtn" role="button" tabindex="0" aria-label="{{A.seal1}} {{A.seal2}}" src="img/seal.webp" style="--x:193.3;--y:463.3;--w:100">
+    </div>
+    <img class="half l" src="img/seal.webp" alt=""><img class="half r" src="img/seal.webp" alt="">
+    <div class="sealtext"><p class="center s1">{{T.seal1}}</p><p class="center s2">{{T.seal2}}</p></div>
+  </div></div>
+</section>
+
+<section class="screen" id="divine" aria-hidden="true">
+  <div class="stage"><div class="board">
+    <div class="halo"></div><div class="rays"></div>
+    <img class="px hands" src="img/hands.webp" alt="" style="--x:80;--y:120;--w:330">
+    <p class="center om">{{T.om_v}}</p>
+    <p class="center union">{{T.union}}</p>
+  </div><button class="skip" id="skip">{{T.skip}}</button></div>
+</section>
+
+<section class="screen" id="gate">
+  <div class="stage"><div class="board">
+    <img class="bg" src="img/gate.webp" alt="">
+    <img class="px ganesha-g" src="img/ganesha-gold.webp" alt="Lord Ganesha" style="--x:202;--y:245;--w:76">
+    <p class="center t t1">{{T.gate1}}</p>
+    <p class="center t t2">{{T.gate2}}</p>
+    <span class="ring outer"></span><span class="ring inner"></span>
+    <img class="px hand" src="img/hand.webp" alt="" style="--x:218.5;--y:514.5;--w:40">
+    <p class="center t t3">{{T.gate3}}</p>
+    <p class="center t t4">{{T.gate4}}</p>
+    <button id="gateBtn" aria-label="{{A.gate3}}"></button>
+    <div class="langpick"><button data-l="en">English</button><button data-l="te">తెలుగు</button></div>
+  </div></div>
+</section>
+
+<div id="unroll" aria-hidden="true"><img id="rodT" src="img/rod.webp" alt=""><img id="rodB" src="img/rod.webp" alt=""></div>
+
+<main class="stage" id="main">
+  <h1 class="sr">{{TITLE}}</h1>
+  <p class="sr">{{SR}}</p>
+
+  <section class="sec" id="hero">
+    <img class="bgi" src="img/a-0.webp" alt="" style="aspect-ratio:960/1700">
+      {{HERO}}
+  </section>
+
+  <section class="sec fade" id="kids">
+    <img class="bgi" src="img/a-1.webp" alt="" style="aspect-ratio:960/1720">
+      {{KIDS}}
+    <img class="kidimg" src="img/kid-groom.webp" alt="" style="--x:266;--y:511;--w:174;--h:258">
+    <img class="kidimg" src="img/kid-right.webp" alt="" style="--x:44;--y:506;--w:222;--h:265">
+    <button class="ov kid" data-b="bL" aria-label="{{NG}}" style="--x:262;--y:504;--w:165;--h:265"></button>
+    <button class="ov kid" data-b="bR" aria-label="{{NP}}" style="--x:44;--y:504;--w:218;--h:265"></button>
+    <p class="bubble" id="bL" style="left:calc(var(--k)*19);top:calc(var(--k)*445);width:calc(var(--k)*211);--tail:118">{{T.bub_r}}</p>
+    <p class="bubble" id="bR" style="left:calc(var(--k)*249);top:calc(var(--k)*445);width:calc(var(--k)*211);--tail:96">{{T.bub_l}}</p>
+    <button class="btn pill" id="kidsBtn" style="--y:792;--h:43;--mw:254">{{T.kids_btn}}</button>
+  </section>
+
+  <section class="sec fade" id="dateSec" style="height:calc(100cqw * 1310 / 960)">
+    <div class="layer" style="position:absolute;inset:0">
+      <img class="bgi" src="img/date-closed.webp" alt="">
+      {{DATE_C}}
+      <button class="ov" id="ringBox" aria-label="{{A.tapbox}}" style="--x:160;--y:315;--w:160;--h:145"></button>
+    </div>
+    <div class="patch" id="dateOpen" style="top:0">
+      <img class="bgi" src="img/date-open.webp" alt="">
+      {{DATE_O}}
+      <div class="cdw v2only"><p>{{T.cd_head}}</p><div class="cdr"><div><b id="cdD">0</b>{{T.cd0}}</div><div><b id="cdH">0</b>{{T.cd1}}</div><div><b id="cdM">0</b>{{T.cd2}}</div><div><b id="cdS">0</b>{{T.cd3}}</div></div></div>
+    </div>
+  </section>
+
+  <section class="sec" id="rest">
+    <img class="bgi fade" src="img/c-0.webp" alt="" style="aspect-ratio:960/556" loading="lazy">
+    <img class="bgi fade" src="img/c-1.webp" alt="" style="aspect-ratio:960/1732" loading="lazy">
+    <img class="bgi fade" src="img/c-2.webp" alt="" style="aspect-ratio:960/1448" loading="lazy">
+    <img class="bgi fade" src="img/c-3.webp" alt="" style="aspect-ratio:960/1160" loading="lazy">
+    <div class="patch" id="blessDone" style="top:calc(var(--k)*1147)">
+      <img class="bgi" src="img/bless-done.webp" alt="" loading="lazy">
+      {{BLESSED}}
+    </div>
+      {{C}}
+    <a class="btn or" style="--y:520;--h:51;--mw:241" target="_blank" rel="noopener" href="{{MAPS}}"><svg viewBox="0 0 24 24"><path fill="#3a2a12" d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg>{{T.directions}}</a>
+    <button class="btn or" id="blessBtn" style="--y:1394;--h:56;--px:26;--mw:326">{{T.bless_btn}}</button>
+    <a class="btn gh" style="--y:1492;--h:44;--px:24;--mw:280" target="_blank" rel="noopener" href="{{CAL}}"><svg viewBox="0 0 24 24"><path fill="#3d5a44" d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2zm-2 8h14v10H5z"/></svg>{{T.cal}}</a>
+    <button class="btn gh" id="shareBtn" style="--y:1548;--h:44;--px:24;--mw:174"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3" fill="#3d5a44"/><circle cx="6" cy="12" r="3" fill="#3d5a44"/><circle cx="18" cy="19" r="3" fill="#3d5a44"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4" stroke="#3d5a44" stroke-width="2"/></svg>{{T.share}}</button>
+  </section>
+</main>
+
+<button id="tourBtn" aria-label="Pause or play"></button>
+<button id="langBtn" aria-label="Change language / భాష మార్చండి"></button>
+<button id="music" aria-label="Play or pause music"><span class="bars"><i></i><i></i><i></i><i></i></span></button>
+<audio id="audio" loop preload="none"></audio>
+
+<script>
+const V2={{V2}}, TT={{JS_T}}, EVENT=new Date('{{DATE_ISO}}');
+const lang=()=>document.documentElement.lang==='te'?'te':'en', T=new Proxy({},{get:(_,k)=>TT[lang()][k]});
+const bi=k=>`<span class="l-en">${TT.en[k]}</span><span class="l-te">${TT.te[k]}</span>`;
+function setLang(l){document.documentElement.lang=l;try{localStorage.setItem('lang',l)}catch(e){}const tx=document.createElement('textarea');tx.innerHTML=TT[l].title;document.title=tx.value;
+  const b=document.getElementById('langBtn');if(b)b.textContent=l==='te'?'EN':'తె';fitSoon()}
+const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s), wait=ms=>new Promise(r=>setTimeout(r,ms));
+const gate=$('#gate'),divine=$('#divine'),seal=$('#seal'),main=$('#main'),fx=$('#fx');
+const buzz=ms=>{if(V2)try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
+
+/* fit single-line text into its box (Telugu and long names run wider than the original English) */
+function fit(){$$('.tx').forEach(el=>{const s=[...el.children].find(c=>c.offsetWidth>0);if(!s)return;el.style.fontSize='';
+  const fs=parseFloat(getComputedStyle(el).fontSize);
+  if(!el.classList.contains('ml')){const r=el.clientWidth*.96/s.offsetWidth;if(r<1)el.style.fontSize=fs*r+'px'}
+  else{let f=fs;while(s.offsetHeight>el.clientHeight*1.15&&f>fs*.6){f*=.95;el.style.fontSize=f+'px'}}})}
+/* fonts load lazily on a real server: wait for every face we use, then size again */
+const FACES=['Cinzel','Cormorant Garamond','Great Vibes','Noto Serif Telugu','Suravaram'];
+function fitSoon(){Promise.all(FACES.flatMap(f=>['400','600','italic 400'].map(w=>document.fonts.load(`${w} 40px "${f}"`,'Aaఅ').catch(()=>{})))).then(()=>requestAnimationFrame(fit));fit()}
+document.fonts.addEventListener&&document.fonts.addEventListener('loadingdone',()=>fit());
+addEventListener('resize',fit);setLang(lang());
+$$('.langpick button').forEach(b=>b.onclick=e=>{e.stopPropagation();setLang(b.dataset.l);$('#gateBtn').click()});
+$('#langBtn').onclick=()=>setLang(lang()==='te'?'en':'te');
+
+/* preload: the gate waits for its own art; the rest is decoded in the background */
+const load=src=>{const i=new Image();i.src=src;return i.decode().catch(()=>{})};
+const ready={intro:Promise.resolve(),page:Promise.resolve()};
+Promise.all(['img/gate.webp','img/ganesha-gold.webp','img/hand.webp'].map(load)).then(()=>{
+  document.body.classList.remove('loading');
+  if(!V2)return;
+  ready.intro=Promise.all(['img/hands.webp','img/seal-bg.webp','img/scroll-top.webp','img/scroll-bot.webp','img/seal.webp'].map(load));
+  ready.page=ready.intro.then(()=>Promise.all(['img/rod.webp','img/a-0.webp','img/a-1.webp'].map(load)));
+});
+setTimeout(()=>document.body.classList.remove('loading'),4000);
+
+{{MUSIC}}
+{{PETALS}}
+/* ================= INTRO FLOW ================= */
+let divT,sealT;
+$('#gateBtn').onclick=()=>{
+  buzz(15);play();if(AC)bell(AC.currentTime+.02,hz(24)*2,.3,5);
+  if(V2)try{DeviceOrientationEvent.requestPermission&&DeviceOrientationEvent.requestPermission().catch(()=>{})}catch(e){}
+  gate.classList.add('out');divine.classList.add('in');
+  for(let k=0;k<10;k++)setTimeout(()=>petal(),k*250);
+  setTimeout(()=>gate.remove(),1000);
+  divT=setTimeout(toSeal,5600);
+};
+$('#skip').onclick=toSeal;
+if(V2){ /* the divine hands float with the phone's tilt (or the mouse) */
+  const tilt=(x,y)=>{const h=$('#divine .hands'),r=$('#divine .rays');if(!h)return;h.style.translate=`${x*10}px ${y*8}px`;r.style.translate=`${-x*14}px ${-y*10}px`};
+  addEventListener('pointermove',e=>tilt(e.clientX/innerWidth-.5,e.clientY/innerHeight-.5));
+  addEventListener('deviceorientation',e=>{if(e.gamma!=null)tilt(Math.max(-1,Math.min(1,e.gamma/30))*.5,Math.max(-1,Math.min(1,(e.beta-45)/30))*.5)});
+}
+function toSeal(){
+  if(seal.dataset.go)return;seal.dataset.go=1;clearTimeout(divT);
+  divine.classList.add('out');setTimeout(()=>divine.remove(),1100);
+  seal.classList.add('drop');
+  setTimeout(()=>{seal.classList.add('ready');$('#music').classList.add('show');$('#langBtn').classList.add('show')},2300);
+  sealT=setTimeout(openSeal,V2?4500:20000);
+}
+$('#sealBtn').onclick=openSeal;
+$('#sealBtn').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openSeal()}};
+async function openSeal(){
+  if(seal.classList.contains('broken'))return;clearTimeout(sealT);
+  const sb=$('#sealBtn').getBoundingClientRect(),st=fx.getBoundingClientRect();
+  buzz([20,40,30]);seal.classList.add('broken');
+  if(AC)bell(AC.currentTime,hz(19)*2,.12,3);
+  burst(sb.left-st.left+sb.width/2,sb.top+sb.height/2,52);
+  await Promise.all([wait(1500),ready.page]);
+  await unroll();
+}
+/* the plain scroll slides in from the right, widens, then unrolls into the page */
+async function unroll(){
+  const W=main.clientWidth,k=W/480,vh=innerHeight,bt=(vh-900*k)/2,rh=98.5*k;
+  const Tr=$('#rodT'),B=$('#rodB');
+  const pos=(cyT,cyB,s,x=0)=>[`translate(${x}px,${cyT-rh/2}px) scale(${s})`,`translate(${x}px,${cyB-rh/2}px) scale(${s})`];
+  const c=bt+505*k,s0=.69,a=pos(c-33*k,c+33*k,1.25,W*1.1),b=pos(c-33*k,c+33*k,s0);
+  const opt={duration:850,easing:'cubic-bezier(.2,.85,.25,1)',fill:'forwards'};
+  Tr.animate([{transform:a[0],opacity:0},{transform:b[0],opacity:1}],opt);
+  await B.animate([{transform:a[1],opacity:0},{transform:b[1],opacity:1}],opt).finished;await wait(350);
+  const w=pos(c-45*k,c+45*k,1);
+  Tr.animate([{transform:b[0],opacity:1},{transform:w[0],opacity:1}],{...opt,duration:600});
+  await B.animate([{transform:b[1],opacity:1},{transform:w[1],opacity:1}],{...opt,duration:600}).finished;
+  document.body.classList.remove('locked');scrollTo(0,0);main.classList.add('show');fitSoon();
+  const top0=c-45*k,bot0=c+45*k,D=1700,E='cubic-bezier(.55,.05,.25,1)',u=pos(1+rh/2,vh+rh*1.2,1);
+  Tr.animate([{transform:w[0]},{transform:u[0]}],{duration:D,easing:E,fill:'forwards'});
+  B.animate([{transform:w[1]},{transform:u[1],opacity:0}],{duration:D,easing:E,fill:'forwards'});
+  main.animate([{clipPath:`inset(${top0}px 0 calc(100% - ${bot0}px) 0)`},{clipPath:`inset(0 0 calc(100% - ${vh+20}px) 0)`}],{duration:D,easing:E});
+  heroWrite(500);
+  await wait(D);
+  Tr.animate([{opacity:1},{opacity:0}],{duration:500,fill:'forwards'});
+  setTimeout(()=>{$('#unroll').remove();seal.remove();reveal()},520);
+}
+/* hero lines appear one by one; the names are written left to right */
+function heroWrite(delay){
+  const els=[...$$('#hero .hw')];let t=delay;
+  els.forEach(el=>{
+    const isName=el.classList.contains('name');
+    if(isName&&!el.textContent.trim()){el.classList.add('go');return}
+    setTimeout(()=>{el.classList.add('go');if(V2&&isName)quill(el)},t);
+    t+=isName?1050:140;
+  });
+}
+function quill(el){
+  const s=el.firstElementChild,h=$('#hero').getBoundingClientRect(),r=s.getBoundingClientRect();
+  const q=document.createElement('i');q.className='quill';$('#hero').appendChild(q);
+  const y=r.top-h.top+r.height*.55;
+  q.animate([{left:r.left-h.left+'px',top:y+'px',opacity:0},{opacity:1,offset:.08},{opacity:1,offset:.9},{left:r.right-h.left+'px',top:y-6+'px',opacity:0}],{duration:1600,easing:'cubic-bezier(.45,.1,.4,1)',fill:'forwards'}).onfinish=()=>q.remove();
+}
+function reveal(){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});$$('.fade').forEach(t=>io.observe(t));if(V2)autoTour()}
+/* v2 "just watch" mode: the page scrolls itself, stops at each moment and plays it.
+   Any touch, scroll or key hands control back to the guest; the moments still play when scrolled into view. */
+function autoTour(){
+  let pos=scrollY,last=0,hold=performance.now()+2000,lastY=scrollY,ours=0,paused=false;
+  /* the ⏸/▶ button works like a video: paused stays paused until ▶ */
+  const tb=$('#tourBtn');tb.classList.add('show');
+  tb.onclick=()=>{paused=!paused;tb.classList.toggle('paused',paused);if(!paused){pos=scrollY;hold=performance.now()+600}};
+  /* a tap never pauses; a real scroll by the guest pauses, and the tour carries on 1.5s after they let go */
+  const pause=()=>{hold=Math.max(hold,performance.now()+1500)};
+  addEventListener('touchmove',pause,{passive:true});addEventListener('wheel',pause,{passive:true});addEventListener('keydown',pause);
+  addEventListener('scroll',()=>{if(Math.abs(scrollY-ours)>3)pause()},{passive:true});
+  /* keep the phone screen awake while the invitation plays */
+  let lock=null;const wake=async()=>{try{if('wakeLock' in navigator&&!document.hidden)lock=await navigator.wakeLock.request('screen')}catch(e){}};
+  wake();document.addEventListener('visibilitychange',()=>{if(!document.hidden){wake();last=0;hold=Math.max(hold,performance.now()+1500)}});
+  const at=(el,ms,fn)=>{const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();hold=performance.now()+ms;fn()}},{rootMargin:'-42% 0px -42% 0px'});io.observe(el)}; // fires when the moment reaches mid-screen
+  at($('#kids .kidimg'),6500,()=>setTimeout(talk,300));
+  at($('#ringBox'),6000,()=>setTimeout(openBox,500));
+  at($('#rest .btn.or'),2500,()=>{});
+  at($('#blessBtn'),5000,()=>setTimeout(()=>{if(!$('#blessDone').classList.contains('on'))$('#blessBtn').click()},700));
+  (function step(t){const dt=last?Math.min(50,t-last):16;last=t;
+    if(t>hold&&!paused){const max=document.documentElement.scrollHeight-innerHeight;if(pos>=max-1){tb.classList.remove('show');return}pos=Math.min(max,pos+dt*.07);ours=Math.round(pos);scrollTo(0,pos)}else pos=scrollY;
+    requestAnimationFrame(step)})(0);
+}
+
+/* ================= MAIN INTERACTIONS ================= */
+function sparkle(el){const r=el.getBoundingClientRect(),m=main.getBoundingClientRect();
+  for(let k=0;k<4;k++){const s=document.createElement('span');s.className='sparkle';s.textContent='✦';
+    s.style.left=(r.left-m.left+Math.random()*r.width)+'px';s.style.top=(r.top-m.top+Math.random()*r.height*.6)+'px';
+    main.appendChild(s);setTimeout(()=>s.remove(),1000)}}
+let bubT=[];
+function say(id,delay=0){bubT.push(setTimeout(()=>{$('#'+id).classList.add('on');bubT.push(setTimeout(()=>$('#'+id).classList.remove('on'),4800))},delay))}
+$$('.kid').forEach(k=>k.onclick=()=>{buzz(10);talk();sparkle(k)});
+/* each tap shows the next little conversation */
+let bubN=-1;
+function nextBubbles(){bubN=(bubN+1)%TT.en.bubbles.length;['bR','bL'].forEach((id,s)=>$('#'+id).innerHTML=`<span class="l-en">${TT.en.bubbles[bubN][s]}</span><span class="l-te">${TT.te.bubbles[bubN][s]}</span>`)}
+function talk(){bubT.forEach(clearTimeout);bubT=[];$$('.bubble').forEach(b=>b.classList.remove('on'));nextBubbles();say('bR',150);say('bL',1300)}
+$('#kidsBtn').onclick=e=>{buzz(10);talk();sparkle(e.currentTarget);shower(12);setTimeout(openBox,1600)};
+async function openBox(){
+  const d=$('#dateOpen');if(d.dataset.go)return;d.dataset.go=1;buzz(25);$('#ringBox').hidden=true;
+  if(V2){
+    const sec=$('#dateSec'),bx=document.createElement('div'),gl=document.createElement('div');
+    bx.className='boxfx';bx.style.backgroundImage="url('img/date-closed.webp')";gl.className='glowb';sec.append(bx,gl);
+    await bx.animate([{transform:'none'},{transform:'rotate(-4deg)'},{transform:'rotate(4deg)'},{transform:'rotate(-3deg)'},{transform:'rotate(2deg)'},{transform:'none'}],{duration:520,easing:'ease-in-out'}).finished;
+    gl.animate([{opacity:0,transform:'scale(.3)'},{opacity:1,transform:'scale(3)',offset:.35},{opacity:0,transform:'scale(7)'}],{duration:1300,easing:'ease-out',fill:'forwards'});
+    bx.animate([{transform:'none',opacity:1},{transform:'translateY(calc(var(--k)*-14)) scale(1.12)',opacity:1,offset:.4},{transform:'translateY(calc(var(--k)*-20)) scale(1.2)',opacity:0}],{duration:900,easing:'ease-out',fill:'forwards'});
+    await wait(350);setTimeout(()=>{bx.remove();gl.remove()},1400);
+  }
+  d.classList.add('on');$('#dateSec').style.height='calc(100cqw * 1482 / 960)';shower(36);fit();
+  if(AC&&started)bell(AC.currentTime,hz(28)*2,.08,3);
+}
+$('#ringBox').onclick=openBox;
+if(V2){ /* live countdown to the ceremony */
+  const tick=()=>{let ms=EVENT-Date.now();if(ms<=0){$('.cdw').innerHTML='<p>'+bi('cd_done')+'</p>';return clearInterval(cdI)}
+    $('#cdD').textContent=Math.floor(ms/864e5);$('#cdH').textContent=Math.floor(ms%864e5/36e5);$('#cdM').textContent=Math.floor(ms%36e5/6e4);$('#cdS').textContent=Math.floor(ms%6e4/1e3)};
+  const cdI=setInterval(tick,1000);tick();
+}
+$('#blessBtn').onclick=e=>{buzz([15,30,15]);shower(110,true);e.currentTarget.innerHTML=bi('bless_again');e.currentTarget.classList.add('done');$('#blessDone').classList.add('on');fit();
+  if(AC&&started){bell(AC.currentTime,hz(24)*2,.12,4);bell(AC.currentTime+.35,hz(31)*2,.08,4)}};
+$('#shareBtn').onclick=async()=>{
+  const data={title:document.title,text:T.share_text,url:location.href};
+  try{if(navigator.share)await navigator.share(data);else{await navigator.clipboard.writeText(location.href);alert(T.copied)}}catch(e){}
+};
+</script>
+</body>
+</html>
