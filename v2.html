@@ -175,6 +175,10 @@ html[lang=en] .l-te,html[lang=te] .l-en{display:none!important}
 html[lang=en] .langpick [data-l=en],html[lang=te] .langpick [data-l=te]{background:rgba(248,220,156,.22);border-color:#f8dc9c;box-shadow:0 0 calc(var(--k)*12) rgba(248,210,150,.35)}
 #langBtn{position:fixed;z-index:70;bottom:18px;right:max(70px,calc(50% - var(--stage)/2 + 81px));height:46px;min-width:46px;padding:0 12px;border-radius:99px;background:#fdf6e7;border:1.5px solid #b79a55;color:#2e5a3d;box-shadow:0 4px 14px rgba(0,0,0,.2);font-family:'Noto Serif Telugu','Cinzel',serif;font-size:15px;opacity:0;pointer-events:none;transition:opacity .8s}
 #langBtn.show{opacity:1;pointer-events:auto}
+#tourBtn{position:fixed;z-index:70;bottom:18px;right:max(126px,calc(50% - var(--stage)/2 + 137px));width:46px;height:46px;border-radius:50%;background:#fdf6e7;border:1.5px solid #b79a55;color:#2e5a3d;box-shadow:0 4px 14px rgba(0,0,0,.2);display:none;place-items:center}
+#tourBtn.show{display:grid}
+#tourBtn::before{content:"";width:12px;height:14px;border-left:4px solid currentColor;border-right:4px solid currentColor;box-sizing:border-box}
+#tourBtn.paused::before{border:0;width:0;height:0;border-left:13px solid currentColor;border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:4px}
 /* ---- live text on the text-free artwork ---- */
 .sec{position:relative;--k:calc(100cqw / 480)}
 .sec>img.bgi{display:block;width:100%}
@@ -360,6 +364,7 @@ html[lang=te] .cdw p,html[lang=te] .cdw .cdr div{font-family:'Noto Serif Telugu'
   </section>
 </main>
 
+<button id="tourBtn" aria-label="Pause or play"></button>
 <button id="langBtn" aria-label="Change language / భాష మార్చండి"></button>
 <button id="music" aria-label="Play or pause music"><span class="bars"><i></i><i></i><i></i><i></i></span></button>
 <audio id="audio" loop preload="none"></audio>
@@ -612,7 +617,10 @@ function reveal(){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIn
 /* v2 "just watch" mode: the page scrolls itself, stops at each moment and plays it.
    Any touch, scroll or key hands control back to the guest; the moments still play when scrolled into view. */
 function autoTour(){
-  let pos=scrollY,last=0,hold=performance.now()+3500,lastY=scrollY,ours=0;
+  let pos=scrollY,last=0,hold=performance.now()+3500,lastY=scrollY,ours=0,paused=false;
+  /* the ⏸/▶ button works like a video: paused stays paused until ▶ */
+  const tb=$('#tourBtn');tb.classList.add('show');
+  tb.onclick=()=>{paused=!paused;tb.classList.toggle('paused',paused);if(!paused){pos=scrollY;hold=performance.now()+600}};
   /* a tap never pauses; a real scroll by the guest pauses, and the tour carries on 4s after they let go */
   const pause=()=>{hold=Math.max(hold,performance.now()+4000)};
   addEventListener('touchmove',pause,{passive:true});addEventListener('wheel',pause,{passive:true});addEventListener('keydown',pause);
@@ -626,7 +634,7 @@ function autoTour(){
   at($('#rest .btn.or'),4000,()=>{});
   at($('#blessBtn'),8000,()=>setTimeout(()=>{if(!$('#blessDone').classList.contains('on'))$('#blessBtn').click()},700));
   (function step(t){const dt=last?Math.min(50,t-last):16;last=t;
-    if(t>hold){const max=document.documentElement.scrollHeight-innerHeight;if(pos>=max-1)return;pos=Math.min(max,pos+dt*.07);ours=Math.round(pos);scrollTo(0,pos)}else pos=scrollY;
+    if(t>hold&&!paused){const max=document.documentElement.scrollHeight-innerHeight;if(pos>=max-1){tb.classList.remove('show');return}pos=Math.min(max,pos+dt*.07);ours=Math.round(pos);scrollTo(0,pos)}else pos=scrollY;
     requestAnimationFrame(step)})(0);
 }
 
