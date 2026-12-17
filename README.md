@@ -34,12 +34,11 @@ To deploy, copy everything except `photos/` onto the `gh-pages` branch and push.
 ## Kids section
 
 - Left: baby Shailu, `img/kid-right.webp` (from `photos/kids/shailu-baby-sitting.png`).
-- Right: little Mahesh, `img/kid-groom.webp`. It is his real face from `photos/kids/mahesh-family-photo.jpg`, placed on the Gemini sitting body.
+- Right: little Mahesh, `img/kid-groom.webp`. Real standing photo (`photos/kids/mahesh-striped-standing.jpg`) with only the background removed.
 - Position and size are set in `build/template.html` on the `<img class="kidimg">` tags (`--x --y --w --h`, 480-unit stage).
 
 ## Still to do
 
-- Replace little Mahesh with a Gemini version that blends his real face naturally. Upload `photos/kids/mahesh-real-face-sitting.png` and the family photo to Gemini and ask it to blend the face, keep it identical, and use his own short hair.
 - A native speaker should check the Telugu text.
 - Optional: rename the repo to `engagement-invitation`. The links change after a rename.
 - `photos/` holds the source photos for the kids' pictures. It is not needed on the live site.
