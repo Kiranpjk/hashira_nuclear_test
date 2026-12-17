@@ -153,7 +153,7 @@ html[lang=te] .cdw p,html[lang=te] .cdw .cdr div{font-family:'Noto Serif Telugu'
     <img class="bgi" src="img/a-1.webp" alt="" style="aspect-ratio:960/1720">
       {{KIDS}}
     <img class="kidimg" src="img/kid-left.svg" alt="" style="--x:57;--y:500;--w:165;--h:271">
-    <img class="kidimg" src="img/kid-right.svg" alt="" style="--x:222;--y:500;--w:178;--h:271">
+    <img class="kidimg" src="img/kid-right.webp" alt="" style="--x:224;--y:478;--w:190;--h:293">
     <button class="ov kid" data-b="bL" aria-label="{{NG}}" style="--x:57;--y:504;--w:165;--h:265"></button>
     <button class="ov kid" data-b="bR" aria-label="{{NP}}" style="--x:222;--y:504;--w:178;--h:265"></button>
     <p class="bubble" id="bL" style="left:calc(var(--k)*19);top:calc(var(--k)*445);width:calc(var(--k)*211);--tail:76">{{T.bub_l}}</p>
@@ -252,7 +252,7 @@ function toSeal(){
   divine.classList.add('out');setTimeout(()=>divine.remove(),1100);
   seal.classList.add('drop');
   setTimeout(()=>{seal.classList.add('ready');$('#music').classList.add('show');$('#langBtn').classList.add('show')},2300);
-  sealT=setTimeout(openSeal,20000);
+  sealT=setTimeout(openSeal,V2?4500:20000);
 }
 $('#sealBtn').onclick=openSeal;
 $('#sealBtn').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openSeal()}};
@@ -303,7 +303,21 @@ function quill(el){
   const y=r.top-h.top+r.height*.55;
   q.animate([{left:r.left-h.left+'px',top:y+'px',opacity:0},{opacity:1,offset:.08},{opacity:1,offset:.9},{left:r.right-h.left+'px',top:y-6+'px',opacity:0}],{duration:1600,easing:'cubic-bezier(.45,.1,.4,1)',fill:'forwards'}).onfinish=()=>q.remove();
 }
-function reveal(){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});$$('.fade').forEach(t=>io.observe(t))}
+function reveal(){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});$$('.fade').forEach(t=>io.observe(t));if(V2)autoTour()}
+/* v2 "just watch" mode: the page scrolls itself, stops at each moment and plays it.
+   Any touch, scroll or key hands control back to the guest; the moments still play when scrolled into view. */
+function autoTour(){
+  let on=true,pos=scrollY,last=0,hold=performance.now()+3500;
+  const stop=()=>{on=false};['wheel','touchstart','keydown','mousedown'].forEach(e=>addEventListener(e,stop,{passive:true,once:true}));
+  const at=(el,ms,fn)=>{const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();hold=performance.now()+ms;fn()}},{rootMargin:'-42% 0px -42% 0px'});io.observe(el)}; // fires when the moment reaches mid-screen
+  at($('#kids .kidimg'),13000,()=>{setTimeout(talk,300);setTimeout(talk,6500)});
+  at($('#ringBox'),9000,()=>setTimeout(openBox,700));
+  at($('#rest .btn.or'),4000,()=>{});
+  at($('#blessBtn'),8000,()=>setTimeout(()=>{if(!$('#blessDone').classList.contains('on'))$('#blessBtn').click()},700));
+  (function step(t){if(!on)return;const dt=last?Math.min(50,t-last):16;last=t;
+    if(t>hold){const max=document.documentElement.scrollHeight-innerHeight;if(pos>=max-1)return;pos=Math.min(max,pos+dt*.07);scrollTo(0,pos)}else pos=scrollY;
+    requestAnimationFrame(step)})(0);
+}
 
 /* ================= MAIN INTERACTIONS ================= */
 function sparkle(el){const r=el.getBoundingClientRect(),m=main.getBoundingClientRect();
@@ -312,8 +326,12 @@ function sparkle(el){const r=el.getBoundingClientRect(),m=main.getBoundingClient
     main.appendChild(s);setTimeout(()=>s.remove(),1000)}}
 let bubT=[];
 function say(id,delay=0){bubT.push(setTimeout(()=>{$('#'+id).classList.add('on');bubT.push(setTimeout(()=>$('#'+id).classList.remove('on'),4800))},delay))}
-$$('.kid').forEach(k=>k.onclick=()=>{buzz(10);say(k.dataset.b);sparkle(k)});
-$('#kidsBtn').onclick=e=>{buzz(10);bubT.forEach(clearTimeout);bubT=[];say('bL');say('bR',900);sparkle(e.currentTarget);shower(12);setTimeout(openBox,1600)};
+$$('.kid').forEach(k=>k.onclick=()=>{buzz(10);talk();sparkle(k)});
+/* each tap shows the next little conversation */
+let bubN=-1;
+function nextBubbles(){bubN=(bubN+1)%TT.en.bubbles.length;['bL','bR'].forEach((id,s)=>$('#'+id).innerHTML=`<span class="l-en">${TT.en.bubbles[bubN][s]}</span><span class="l-te">${TT.te.bubbles[bubN][s]}</span>`)}
+function talk(){bubT.forEach(clearTimeout);bubT=[];$$('.bubble').forEach(b=>b.classList.remove('on'));nextBubbles();say('bL',150);say('bR',1300)}
+$('#kidsBtn').onclick=e=>{buzz(10);talk();sparkle(e.currentTarget);shower(12);setTimeout(openBox,1600)};
 async function openBox(){
   const d=$('#dateOpen');if(d.dataset.go)return;d.dataset.go=1;buzz(25);$('#ringBox').hidden=true;
   if(V2){

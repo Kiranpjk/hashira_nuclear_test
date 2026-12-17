@@ -31,6 +31,11 @@ TEXT = {
   'kids_btn': 'TAP THE LITTLE ONES ✦',
   'bub_l': "Hi, I'm {ng}!<br>{np}, I'll always hold<br>the umbrella for you.",
   'bub_r': "Hi, I'm {np}!<br>Aww… then carry<br>my bag too! 😌",
+  'bubbles': [["Hi, I'm {ng}!<br>{np}, I'll always hold<br>the umbrella for you.", "Hi, I'm {np}!<br>Aww… then carry<br>my bag too! 😌"],
+              ["{np}, when we grow up<br>I'll give you ALL<br>my chocolates!", "All of them?<br>Then sign here<br>first. ✍️😏"],
+              ["I promise I'll always<br>say “Yes, {np}”.", "Good boy.<br>Practice starts<br>right now. 😌"],
+              ["{np}, you're my<br>favourite person!", "Obviously.<br>Now where's my<br>ice cream? 🍦"],
+              ["Will you share your<br>snacks with me?", "After the<br>engagement…<br>maybe. 😜"]],
   'std': 'SAVE THE DATE', 'promise': 'A Promise<br>of Forever', 'tapbox': 'Tap the ring box to open ✦',
   'month': 'DECEMBER', 'weekday': 'MONDAY', 'day': '21', 'year': '2026', 'time': '10:00 AM ONWARDS',
   'cant': "{np} &amp; {ng} can't<br>wait to celebrate with you!", 'glow': 'Thank you for<br>your blessings',
@@ -59,6 +64,11 @@ TEXT = {
   'kids_btn': 'చిన్నారులను తాకండి ✦',
   'bub_l': 'హాయ్, నేను {ng}!<br>{np}, నీకు ఎప్పుడూ<br>నేనే గొడుగు పడతాను.',
   'bub_r': 'హాయ్, నేను {np}!<br>అయ్యో… అయితే నా<br>బ్యాగ్ కూడా మోయి! 😌',
+  'bubbles': [['హాయ్, నేను {ng}!<br>{np}, నీకు ఎప్పుడూ<br>నేనే గొడుగు పడతాను.', 'హాయ్, నేను {np}!<br>అయ్యో… అయితే నా<br>బ్యాగ్ కూడా మోయి! 😌'],
+              ['{np}, పెద్దయ్యాక<br>నా చాక్లెట్లన్నీ<br>నీకే!', 'అన్నీనా?<br>అయితే ముందు ఇక్కడ<br>సంతకం పెట్టు ✍️😏'],
+              ['ఎప్పుడూ “సరే {np}”<br>అనే అంటాను,<br>ప్రామిస్!', 'గుడ్ బాయ్.<br>ప్రాక్టీస్ ఇప్పటి<br>నుంచే మొదలు 😌'],
+              ['{np}, నువ్వే నా<br>ఫేవరెట్!', 'అది తెలిసిందే.<br>మరి నా ఐస్ క్రీమ్<br>ఎక్కడ? 🍦'],
+              ['నీ స్నాక్స్ నాతో<br>షేర్ చేసుకుంటావా?', 'నిశ్చితార్థం<br>అయ్యాక…<br>చూద్దాం 😜']],
   'std': 'తేదీ గుర్తుంచుకోండి', 'promise': 'ఎప్పటికీ నిలిచే<br>ఒక వాగ్దానం', 'tapbox': 'ఉంగరపు పెట్టెను తెరవడానికి తాకండి ✦',
   'month': 'డిసెంబర్', 'weekday': 'సోమవారం', 'day': '21', 'year': '2026', 'time': 'ఉదయం 10:00 గంటల నుండి',
   'cant': 'మీతో కలిసి వేడుక చేసుకోవాలని<br>{np} &amp; {ng} ఎదురుచూస్తున్నారు!', 'glow': 'మీ ఆశీస్సులకు<br>ధన్యవాదాలు',
@@ -137,7 +147,8 @@ def build(v2):
     cal = ('https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + html.escape(names_en).replace(' ', '%20') + '%20%E2%80%93%20Engagement%20Ceremony'
            f"&dates={CONFIG['cal_dates']}&details=Two%20hearts%2C%20two%20families%2C%20one%20beautiful%20promise&location=" + CONFIG['place_q'].replace(' ', '%20').replace(',', '%2C'))
     tpl = open(os.path.join(HERE, 'template.html'), encoding='utf-8').read()
-    jt = {l: {k: (C_[l][1](v) if isinstance(v, str) else v) for k, v in TEXT[l].items()} for l in ('en', 'te')}
+    deep = lambda f, v: f(v) if isinstance(v, str) else [deep(f, x) for x in v] if isinstance(v, list) else v
+    jt = {l: {k: deep(C_[l][1], v) for k, v in TEXT[l].items()} for l in ('en', 'te')}
     rep = {
         '{{V2}}': 'true' if v2 else 'false', '{{VCLASS}}': 'v2' if v2 else 'v1',
         '{{TITLE}}': html.escape(C_['en'][1](TEXT['en']['title'])), '{{SR}}': C_['en'][1](TEXT['en']['sr']),
