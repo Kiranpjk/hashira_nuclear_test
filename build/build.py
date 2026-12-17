@@ -15,7 +15,7 @@ CONFIG = {
     'cal_dates': '20261221T043000Z/20261221T083000Z',
     'place_q': 'Nehru Nagar, Kurnool, Andhra Pradesh',
 }
-MAPS = 'https://maps.app.goo.gl/qxtHcRxKY7y8jaiC6'
+MAPS = 'https://www.google.com/maps/search/?api=1&query=15.7890412,78.067872'
 
 TEXT = {
  'en': {

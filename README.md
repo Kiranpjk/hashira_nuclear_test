@@ -3,7 +3,7 @@
 Engagement invitation website for **Shailu (Pandu)** and **Mahesh Babu (Mahesh)**.
 
 - Monday 21 December 2026, 10:00 AM onwards
-- Nehru Nagar, Kurnool, Andhra Pradesh. Map: https://maps.app.goo.gl/qxtHcRxKY7y8jaiC6
+- Nehru Nagar, Kurnool, Andhra Pradesh. Map: https://www.google.com/maps/search/?api=1&query=15.7890412,78.067872
 - Bride: D/o Sri Chakali Krishnudu & Smt. Chakali Krishnaveni, Mandala Gotram
 - Groom: S/o Sri Paibogula Maddilety & Smt. Paibogula Madhavi, Tellakula Gotram
 - Blessing: Sri Maddileti Lakshmi Narasimha Swamy
