@@ -33,8 +33,8 @@ To deploy, copy everything except `photos/` onto the `gh-pages` branch and push.
 
 ## Kids section
 
-- Left: baby Shailu, `img/kid-right.webp` (from `photos/kids/shailu-baby-sitting.png`).
-- Right: little Mahesh, `img/kid-groom.webp`. Real standing photo (`photos/kids/mahesh-striped-standing.jpg`) with only the background removed.
+- Left: little Shailu, `img/kid-right.webp` (standing picture supplied by the family).
+- Right: little Mahesh, `img/kid-groom.webp` (standing picture supplied by the family).
 - Position and size are set in `build/template.html` on the `<img class="kidimg">` tags (`--x --y --w --h`, 480-unit stage).
 
 ## Still to do
