@@ -13,9 +13,9 @@ CONFIG = {
     'nick_groom':   {'en': 'Mahesh', 'te': 'మహేష్'},
     'date_iso': '2026-12-21T10:00:00+05:30',         # Monday 21 December 2026, 10:00 IST
     'cal_dates': '20261221T043000Z/20261221T083000Z',
-    'place_q': 'Kurnool, Andhra Pradesh',
+    'place_q': 'Nehru Nagar, Kurnool, Andhra Pradesh',
 }
-MAPS = 'https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=' + CONFIG['place_q'].replace(' ', '+').replace(',', '%2C')
+MAPS = 'https://maps.app.goo.gl/qxtHcRxKY7y8jaiC6'
 
 TEXT = {
  'en': {
@@ -36,7 +36,7 @@ TEXT = {
   'month': 'DECEMBER', 'weekday': 'MONDAY', 'day': '21', 'year': '2026', 'time': '10:00 AM ONWARDS',
   'cant': "{np} &amp; {ng} can't<br>wait to celebrate with you!", 'glow': 'Thank you for<br>your blessings',
   'cd_head': 'Counting down to the big day', 'cd': ['Days', 'Hours', 'Mins', 'Secs'], 'cd_done': 'The celebration has begun ♡',
-  'venue': 'VENUE', 'venue_name': 'Kurnool', 'venue_addr': 'Andhra Pradesh, India', 'directions': 'Get directions',
+  'venue': 'VENUE', 'venue_name': 'Nehru Nagar', 'venue_addr': 'Kurnool, Andhra Pradesh', 'directions': 'Get directions',
   'ritual': 'A LITTLE RITUAL, FROM WHEREVER YOU ARE', 'send': 'Send your blessings', 'tapbelow': 'TAP BELOW',
   'bless_btn': '✦ Bless the couple ✦', 'bless_again': '✦ Bless them once more ✦',
   'cal': 'Add to Google Calendar', 'share': 'Share invite',
@@ -45,7 +45,7 @@ TEXT = {
   'share_text': 'Two hearts, two families, one beautiful promise', 'copied': 'Invite link copied!',
   'bride_par': 'D/o Sri Chakali Krishnudu &amp; Smt. Chakali Krishnaveni', 'gotram': 'MANDALA GOTRAM',
   'groom_par': 'S/o Sri Paibogula Maddilety &amp; Smt. Paibogula Madhavi', 'gotram2': 'TELLAKULA GOTRAM',
-  'sr': 'Om Shri Ganeshaya Namah. With the divine blessings of Sri Maddileti Lakshmi Narasimha Swamy, we cordially invite you to the Engagement Ceremony of Shailu (daughter of Sri Chakali Krishnudu and Smt. Chakali Krishnaveni, Mandala Gotram) with Mahesh Babu (son of Sri Paibogula Maddilety and Smt. Paibogula Madhavi, Tellakula Gotram). Monday, 21 December 2026, 10:00 AM onwards. Venue: Kurnool, Andhra Pradesh.',
+  'sr': 'Om Shri Ganeshaya Namah. With the divine blessings of Sri Maddileti Lakshmi Narasimha Swamy, we cordially invite you to the Engagement Ceremony of Shailu (daughter of Sri Chakali Krishnudu and Smt. Chakali Krishnaveni, Mandala Gotram) with Mahesh Babu (son of Sri Paibogula Maddilety and Smt. Paibogula Madhavi, Tellakula Gotram). Monday, 21 December 2026, 10:00 AM onwards. Venue: Nehru Nagar, Kurnool, Andhra Pradesh.',
  },
  'te': {
   'title': '{names} · నిశ్చితార్థ మహోత్సవం',
@@ -65,7 +65,7 @@ TEXT = {
   'month': 'డిసెంబర్', 'weekday': 'సోమవారం', 'day': '21', 'year': '2026', 'time': 'ఉదయం 10:00 గంటల నుండి',
   'cant': 'మీతో కలిసి వేడుక చేసుకోవాలని<br>{np} &amp; {ng} ఎదురుచూస్తున్నారు!', 'glow': 'మీ ఆశీస్సులకు<br>ధన్యవాదాలు',
   'cd_head': 'శుభ ముహూర్తానికి ఇంకా', 'cd': ['రోజులు', 'గంటలు', 'నిమిషాలు', 'సెకన్లు'], 'cd_done': 'వేడుక మొదలైంది ♡',
-  'venue': 'వేదిక', 'venue_name': 'కర్నూలు', 'venue_addr': 'ఆంధ్రప్రదేశ్, భారతదేశం', 'directions': 'దారి చూపించు',
+  'venue': 'వేదిక', 'venue_name': 'నెహ్రూ నగర్', 'venue_addr': 'కర్నూలు, ఆంధ్రప్రదేశ్', 'directions': 'దారి చూపించు',
   'ritual': 'మీరు ఎక్కడ ఉన్నా, ఒక చిన్న సంప్రదాయం', 'send': 'మీ ఆశీస్సులు పంపండి', 'tapbelow': 'కింద తాకండి',
   'bless_btn': '✦ జంటను ఆశీర్వదించండి ✦', 'bless_again': '✦ మరోసారి ఆశీర్వదించండి ✦',
   'cal': 'గూగుల్ క్యాలెండర్‌లో చేర్చండి', 'share': 'ఆహ్వానం పంచుకోండి',
@@ -74,7 +74,7 @@ TEXT = {
   'share_text': 'రెండు హృదయాలు, రెండు కుటుంబాలు, ఒక అందమైన వాగ్దానం', 'copied': 'ఆహ్వాన లింక్ కాపీ అయింది!',
   'bride_par': 'శ్రీ చాకలి కృష్ణుడు &amp; శ్రీమతి చాకలి కృష్ణవేణి గార్ల కుమార్తె', 'gotram': 'మండల గోత్రం',
   'groom_par': 'శ్రీ పైబోగుల మద్దిలేటి &amp; శ్రీమతి పైబోగుల మాధవి గార్ల కుమారుడు', 'gotram2': 'తెల్లకుల గోత్రం',
-  'sr': 'ఓం శ్రీ గణేశాయ నమః. {names} నిశ్చితార్థ మహోత్సవానికి మిమ్మల్ని సాదరంగా ఆహ్వానిస్తున్నాము. సోమవారం, 21 డిసెంబర్ 2026, ఉదయం 10:00 గంటల నుండి. వేదిక: కర్నూలు, ఆంధ్రప్రదేశ్.',
+  'sr': 'ఓం శ్రీ గణేశాయ నమః. {names} నిశ్చితార్థ మహోత్సవానికి మిమ్మల్ని సాదరంగా ఆహ్వానిస్తున్నాము. సోమవారం, 21 డిసెంబర్ 2026, ఉదయం 10:00 గంటల నుండి. వేదిక: నెహ్రూ నగర్, కర్నూలు, ఆంధ్రప్రదేశ్.',
  },
 }
 
