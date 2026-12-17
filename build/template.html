@@ -199,7 +199,7 @@ html[lang=te] .cdw p,html[lang=te] .cdw .cdr div{font-family:'Noto Serif Telugu'
 const V2={{V2}}, TT={{JS_T}}, EVENT=new Date('{{DATE_ISO}}');
 const lang=()=>document.documentElement.lang==='te'?'te':'en', T=new Proxy({},{get:(_,k)=>TT[lang()][k]});
 const bi=k=>`<span class="l-en">${TT.en[k]}</span><span class="l-te">${TT.te[k]}</span>`;
-function setLang(l){document.documentElement.lang=l;try{localStorage.setItem('lang',l)}catch(e){}document.title=TT[l].title;
+function setLang(l){document.documentElement.lang=l;try{localStorage.setItem('lang',l)}catch(e){}const tx=document.createElement('textarea');tx.innerHTML=TT[l].title;document.title=tx.value;
   const b=document.getElementById('langBtn');if(b)b.textContent=l==='te'?'EN':'తె';fitSoon()}
 const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s), wait=ms=>new Promise(r=>setTimeout(r,ms));
 const gate=$('#gate'),divine=$('#divine'),seal=$('#seal'),main=$('#main'),fx=$('#fx');
@@ -307,15 +307,21 @@ function reveal(){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIn
 /* v2 "just watch" mode: the page scrolls itself, stops at each moment and plays it.
    Any touch, scroll or key hands control back to the guest; the moments still play when scrolled into view. */
 function autoTour(){
-  let on=true,pos=scrollY,last=0,hold=performance.now()+3500;
-  const stop=()=>{on=false};['wheel','touchstart','keydown','mousedown'].forEach(e=>addEventListener(e,stop,{passive:true,once:true}));
+  let pos=scrollY,last=0,hold=performance.now()+3500,lastY=scrollY,ours=0;
+  /* a tap never pauses; a real scroll by the guest pauses, and the tour carries on 4s after they let go */
+  const pause=()=>{hold=Math.max(hold,performance.now()+4000)};
+  addEventListener('touchmove',pause,{passive:true});addEventListener('wheel',pause,{passive:true});addEventListener('keydown',pause);
+  addEventListener('scroll',()=>{if(Math.abs(scrollY-ours)>3)pause()},{passive:true});
+  /* keep the phone screen awake while the invitation plays */
+  let lock=null;const wake=async()=>{try{if('wakeLock' in navigator&&!document.hidden)lock=await navigator.wakeLock.request('screen')}catch(e){}};
+  wake();document.addEventListener('visibilitychange',()=>{if(!document.hidden){wake();last=0;hold=Math.max(hold,performance.now()+1500)}});
   const at=(el,ms,fn)=>{const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();hold=performance.now()+ms;fn()}},{rootMargin:'-42% 0px -42% 0px'});io.observe(el)}; // fires when the moment reaches mid-screen
   at($('#kids .kidimg'),13000,()=>{setTimeout(talk,300);setTimeout(talk,6500)});
   at($('#ringBox'),9000,()=>setTimeout(openBox,700));
   at($('#rest .btn.or'),4000,()=>{});
   at($('#blessBtn'),8000,()=>setTimeout(()=>{if(!$('#blessDone').classList.contains('on'))$('#blessBtn').click()},700));
-  (function step(t){if(!on)return;const dt=last?Math.min(50,t-last):16;last=t;
-    if(t>hold){const max=document.documentElement.scrollHeight-innerHeight;if(pos>=max-1)return;pos=Math.min(max,pos+dt*.07);scrollTo(0,pos)}else pos=scrollY;
+  (function step(t){const dt=last?Math.min(50,t-last):16;last=t;
+    if(t>hold){const max=document.documentElement.scrollHeight-innerHeight;if(pos>=max-1)return;pos=Math.min(max,pos+dt*.07);ours=Math.round(pos);scrollTo(0,pos)}else pos=scrollY;
     requestAnimationFrame(step)})(0);
 }
 

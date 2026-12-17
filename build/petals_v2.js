@@ -16,7 +16,7 @@ function sprite(kind,soft){
 }
 const SPR={};['dark','light','wax','rice'].forEach(k=>{SPR[k]=sprite(k,false);SPR[k+'_s']=sprite(k,true)});
 const parts=[];
-function add(o){parts.push(Object.assign({x:Math.random()*FW,y:-20,z:.5+Math.random()*.7,vx:0,vy:0,rot:Math.random()*6.3,vr:(Math.random()-.5)*2.4,flip:Math.random()*6.3,vf:2+Math.random()*3,ph:Math.random()*6.3,sw:.6+Math.random()*1.2,kind:'dark',age:0,ttl:30,drag:0,fadeAt:0},o))}
+function add(o){if(parts.length>600)return;parts.push(Object.assign({x:Math.random()*FW,y:-20,z:.5+Math.random()*.7,vx:0,vy:0,rot:Math.random()*6.3,vr:(Math.random()-.5)*2.4,flip:Math.random()*6.3,vf:2+Math.random()*3,ph:Math.random()*6.3,sw:.6+Math.random()*1.2,kind:'dark',age:0,ttl:30,drag:0,fadeAt:0},o))}
 function petal(kind='',burst=false){add({kind:kind==='rice'?'rice':kind==='light'?'light':'dark',y:burst?-10-Math.random()*240:-20,vy:burst?160:20,tv:burst?2.8:1})}
 setInterval(()=>{if(!document.hidden)petal(Math.random()<.25?'light':'')},1300);
 const shower=(n,rice)=>{for(let k=0;k<n;k++)setTimeout(()=>petal(rice&&k%2?'rice':(k%3?'':'light'),true),k*22)};
