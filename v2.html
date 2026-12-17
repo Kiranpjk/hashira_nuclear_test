@@ -617,22 +617,22 @@ function reveal(){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIn
 /* v2 "just watch" mode: the page scrolls itself, stops at each moment and plays it.
    Any touch, scroll or key hands control back to the guest; the moments still play when scrolled into view. */
 function autoTour(){
-  let pos=scrollY,last=0,hold=performance.now()+3500,lastY=scrollY,ours=0,paused=false;
+  let pos=scrollY,last=0,hold=performance.now()+2000,lastY=scrollY,ours=0,paused=false;
   /* the ⏸/▶ button works like a video: paused stays paused until ▶ */
   const tb=$('#tourBtn');tb.classList.add('show');
   tb.onclick=()=>{paused=!paused;tb.classList.toggle('paused',paused);if(!paused){pos=scrollY;hold=performance.now()+600}};
-  /* a tap never pauses; a real scroll by the guest pauses, and the tour carries on 4s after they let go */
-  const pause=()=>{hold=Math.max(hold,performance.now()+4000)};
+  /* a tap never pauses; a real scroll by the guest pauses, and the tour carries on 1.5s after they let go */
+  const pause=()=>{hold=Math.max(hold,performance.now()+1500)};
   addEventListener('touchmove',pause,{passive:true});addEventListener('wheel',pause,{passive:true});addEventListener('keydown',pause);
   addEventListener('scroll',()=>{if(Math.abs(scrollY-ours)>3)pause()},{passive:true});
   /* keep the phone screen awake while the invitation plays */
   let lock=null;const wake=async()=>{try{if('wakeLock' in navigator&&!document.hidden)lock=await navigator.wakeLock.request('screen')}catch(e){}};
   wake();document.addEventListener('visibilitychange',()=>{if(!document.hidden){wake();last=0;hold=Math.max(hold,performance.now()+1500)}});
   const at=(el,ms,fn)=>{const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();hold=performance.now()+ms;fn()}},{rootMargin:'-42% 0px -42% 0px'});io.observe(el)}; // fires when the moment reaches mid-screen
-  at($('#kids .kidimg'),13000,()=>{setTimeout(talk,300);setTimeout(talk,6500)});
-  at($('#ringBox'),9000,()=>setTimeout(openBox,700));
-  at($('#rest .btn.or'),4000,()=>{});
-  at($('#blessBtn'),8000,()=>setTimeout(()=>{if(!$('#blessDone').classList.contains('on'))$('#blessBtn').click()},700));
+  at($('#kids .kidimg'),10000,()=>{setTimeout(talk,300);setTimeout(talk,5200)});
+  at($('#ringBox'),6000,()=>setTimeout(openBox,500));
+  at($('#rest .btn.or'),2500,()=>{});
+  at($('#blessBtn'),5000,()=>setTimeout(()=>{if(!$('#blessDone').classList.contains('on'))$('#blessBtn').click()},700));
   (function step(t){const dt=last?Math.min(50,t-last):16;last=t;
     if(t>hold&&!paused){const max=document.documentElement.scrollHeight-innerHeight;if(pos>=max-1){tb.classList.remove('show');return}pos=Math.min(max,pos+dt*.07);ours=Math.round(pos);scrollTo(0,pos)}else pos=scrollY;
     requestAnimationFrame(step)})(0);
