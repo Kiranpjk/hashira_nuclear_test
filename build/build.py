@@ -11,8 +11,8 @@ CONFIG = {
     'name_groom':   {'en': 'Mahesh Babu', 'te': 'మహేష్ బాబు'},
     'nick_partner': {'en': 'Pandu', 'te': 'పండు'},
     'nick_groom':   {'en': 'Mahesh', 'te': 'మహేష్'},
-    'date_iso': '2026-12-21T10:00:00+05:30',         # Monday 21 December 2026, 10:00 IST
-    'cal_dates': '20261221T043000Z/20261221T083000Z',
+    'date_iso': '2026-12-21T11:00:00+05:30',         # Monday 21 December 2026, 11:00 IST
+    'cal_dates': '20261221T053000Z/20261221T093000Z',
     'place_q': 'Nehru Nagar, Kurnool, Andhra Pradesh',
 }
 MAPS = 'https://www.google.com/maps/search/?api=1&query=15.7890412,78.067872'
@@ -33,7 +33,7 @@ TEXT = {
   'bub_r': "Hi, I'm {np}!<br>Aww… then carry<br>my bag too! 😌",
   'bubbles': [["Hi, I'm {ng}!<br>{np}, I'll always hold<br>the umbrella for you.", "Hi, I'm {np}!<br>Aww… then carry<br>my bag too! 😌"]],
   'std': 'SAVE THE DATE', 'promise': 'A Promise<br>of Forever', 'tapbox': 'Tap the ring box to open ✦',
-  'month': 'DECEMBER', 'weekday': 'MONDAY', 'day': '21', 'year': '2026', 'time': '10:00 AM ONWARDS',
+  'month': 'DECEMBER', 'weekday': 'MONDAY', 'day': '21', 'year': '2026', 'time': '11:00 AM ONWARDS',
   'cant': "{np} &amp; {ng} can't<br>wait to celebrate with you!", 'glow': 'Thank you for<br>your blessings',
   'cd_head': 'Counting down to the big day', 'cd': ['Days', 'Hours', 'Mins', 'Secs'], 'cd_done': 'The celebration has begun ♡',
   'venue': 'VENUE', 'venue_name': 'Nehru Nagar', 'venue_addr': 'Kurnool, Andhra Pradesh', 'directions': 'Get directions',
@@ -43,9 +43,9 @@ TEXT = {
   'thanks': 'Thank you for your blessings.<br>It means a lot to us ♡', 'sig': '— {names_caps}',
   'withlove': 'WITH LOVE,', 'nicks': '({np} &amp; {ng})',
   'share_text': 'Two hearts, two families, one beautiful promise', 'copied': 'Invite link copied!',
-  'bride_par': 'D/o Sri Chakali Krishnudu &amp; Smt. Chakali Krishnaveni', 'gotram': 'MANDALA GOTRAM',
-  'groom_par': 'S/o Sri Paibogula Maddilety &amp; Smt. Paibogula Madhavi', 'gotram2': 'TELLAKULA GOTRAM',
-  'sr': 'Om Shri Ganeshaya Namah. With the divine blessings of Sri Maddileti Lakshmi Narasimha Swamy, we cordially invite you to the Engagement Ceremony of Shailu (daughter of Sri Chakali Krishnudu and Smt. Chakali Krishnaveni, Mandala Gotram) with Mahesh Babu (son of Sri Paibogula Maddilety and Smt. Paibogula Madhavi, Tellakula Gotram). Monday, 21 December 2026, 10:00 AM onwards. Venue: Nehru Nagar, Kurnool, Andhra Pradesh.',
+  'bride_par': 'D/o Sri Chakali Krishnudu &amp; Smt. Chakali Krishnaveni',
+  'groom_par': 'S/o Sri Paibogula Maddilety &amp; Smt. Paibogula Madhavi',
+  'sr': 'Om Shri Ganeshaya Namah. With the divine blessings of Sri Maddileti Lakshmi Narasimha Swamy, we cordially invite you to the Engagement Ceremony of Shailu (daughter of Sri Chakali Krishnudu and Smt. Chakali Krishnaveni) with Mahesh Babu (son of Sri Paibogula Maddilety and Smt. Paibogula Madhavi). Monday, 21 December 2026, 11:00 AM onwards. Venue: Nehru Nagar, Kurnool, Andhra Pradesh.',
  },
  'te': {
   'title': '{names} · నిశ్చితార్థ మహోత్సవం',
@@ -62,7 +62,7 @@ TEXT = {
   'bub_r': 'హాయ్, నేను {np}!<br>అయ్యో… అయితే నా<br>బ్యాగ్ కూడా మోయి! 😌',
   'bubbles': [['హాయ్, నేను {ng}!<br>{np}, నీకు ఎప్పుడూ<br>నేనే గొడుగు పడతాను.', 'హాయ్, నేను {np}!<br>అయ్యో… అయితే నా<br>బ్యాగ్ కూడా మోయి! 😌']],
   'std': 'తేదీ గుర్తుంచుకోండి', 'promise': 'ఎప్పటికీ నిలిచే<br>ఒక వాగ్దానం', 'tapbox': 'ఉంగరపు పెట్టెను తెరవడానికి తాకండి ✦',
-  'month': 'డిసెంబర్', 'weekday': 'సోమవారం', 'day': '21', 'year': '2026', 'time': 'ఉదయం 10:00 గంటల నుండి',
+  'month': 'డిసెంబర్', 'weekday': 'సోమవారం', 'day': '21', 'year': '2026', 'time': 'ఉదయం 11:00 గంటల నుండి',
   'cant': 'మీతో కలిసి వేడుక చేసుకోవాలని<br>{np} &amp; {ng} ఎదురుచూస్తున్నారు!', 'glow': 'మీ ఆశీస్సులకు<br>ధన్యవాదాలు',
   'cd_head': 'శుభ ముహూర్తానికి ఇంకా', 'cd': ['రోజులు', 'గంటలు', 'నిమిషాలు', 'సెకన్లు'], 'cd_done': 'వేడుక మొదలైంది ♡',
   'venue': 'వేదిక', 'venue_name': 'నెహ్రూ నగర్', 'venue_addr': 'కర్నూలు, ఆంధ్రప్రదేశ్', 'directions': 'దారి చూపించు',
@@ -72,9 +72,9 @@ TEXT = {
   'thanks': 'మీ ఆశీస్సులకు ధన్యవాదాలు.<br>అవి మాకు ఎంతో విలువైనవి ♡', 'sig': '— {names}',
   'withlove': 'ప్రేమతో,', 'nicks': '({np} &amp; {ng})',
   'share_text': 'రెండు హృదయాలు, రెండు కుటుంబాలు, ఒక అందమైన వాగ్దానం', 'copied': 'ఆహ్వాన లింక్ కాపీ అయింది!',
-  'bride_par': 'శ్రీ చాకలి కృష్ణుడు &amp; శ్రీమతి చాకలి కృష్ణవేణి గార్ల కుమార్తె', 'gotram': 'మండల గోత్రం',
-  'groom_par': 'శ్రీ పైబోగుల మద్దిలేటి &amp; శ్రీమతి పైబోగుల మాధవి గార్ల కుమారుడు', 'gotram2': 'తెల్లకుల గోత్రం',
-  'sr': 'ఓం శ్రీ గణేశాయ నమః. {names} నిశ్చితార్థ మహోత్సవానికి మిమ్మల్ని సాదరంగా ఆహ్వానిస్తున్నాము. సోమవారం, 21 డిసెంబర్ 2026, ఉదయం 10:00 గంటల నుండి. వేదిక: నెహ్రూ నగర్, కర్నూలు, ఆంధ్రప్రదేశ్.',
+  'bride_par': 'శ్రీ చాకలి కృష్ణుడు &amp; శ్రీమతి చాకలి కృష్ణవేణి గార్ల కుమార్తె',
+  'groom_par': 'శ్రీ పైబోగుల మద్దిలేటి &amp; శ్రీమతి పైబోగుల మాధవి గార్ల కుమారుడు',
+  'sr': 'ఓం శ్రీ గణేశాయ నమః. {names} నిశ్చితార్థ మహోత్సవానికి మిమ్మల్ని సాదరంగా ఆహ్వానిస్తున్నాము. సోమవారం, 21 డిసెంబర్ 2026, ఉదయం 11:00 గంటల నుండి. వేదిక: నెహ్రూ నగర్, కర్నూలు, ఆంధ్రప్రదేశ్.',
  },
 }
 
@@ -83,8 +83,8 @@ TEXT = {
 HERO = [('om', 20, 226, 460, 257, 'cz g', 23, ''), ('bless', 30, 262, 450, 290, 'cg i g', 19.5, ''),
         ('cordially', 30, 336, 450, 356, 'cz w6 dk', 15.5, 'letter-spacing:.11em'), ('engagement', 30, 358, 450, 384, 'cz w5 g', 25.5, 'letter-spacing:.05em'),
         ('of', 30, 388, 450, 408, 'cz w6 dk', 13.5, 'letter-spacing:.12em'),
-        ('@name1', 50, 410, 430, 492, 'gv g name', 80, ''), ('bride_par', 20, 492, 460, 512, 'cg i dk', 16, ''), ('gotram', 30, 512, 450, 528, 'cz w6 gd', 11.5, 'letter-spacing:.16em'),
-        ('@name2', 50, 600, 430, 680, 'gv g name', 80, ''), ('groom_par', 20, 680, 460, 700, 'cg i dk', 16, ''), ('gotram2', 30, 700, 450, 716, 'cz w6 gd', 11.5, 'letter-spacing:.16em'),
+        ('@name1', 50, 410, 430, 492, 'gv g name', 80, ''), ('bride_par', 20, 492, 460, 512, 'cg i dk', 16, ''), 
+        ('@name2', 50, 600, 430, 680, 'gv g name', 80, ''), ('groom_par', 20, 680, 460, 700, 'cg i dk', 16, ''), 
         ('scroll', 30, 750, 450, 770, 'cz w6 dk', 14.5, 'letter-spacing:.16em')]
 KIDS = [('kids_head', 10, 938 - 850, 470, 1080 - 850, 'gv g ml', 55, 'line-height:1.08'),
         ('kids_little', 20, 1082 - 850, 460, 1116 - 850, 'cg i dk', 24, '')]
