@@ -1,0 +1,3 @@
+prep.pkl
+*.jpg
+!inputs/**/*.jpg
